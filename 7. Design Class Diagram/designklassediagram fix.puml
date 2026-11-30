@@ -180,10 +180,12 @@ package "Application Layer" {
     - serviceRepository : ServiceRepository
     - costumerRepository : CostumerRepository
     - employeeRepository : EmployeeRepository
+    - withdrawalRepository : WithdrawalRepository
     + «get» Services : ServiceRow [0..*]
     + «get» Employees : Employee [0..*]
     + «get» Parts : Part [0..*]
     + «get» PartsList : PartRow [0..*]
+    + «get» Withdrawals : Withdrawal [0..*]
     + SelectedService : ServiceRow
     + SelectedEmployee : Employee
     + SelectedPart : Part
@@ -191,6 +193,7 @@ package "Application Layer" {
     --
     + PartsGrabController()
     - GetCostumerName(phoneNumber : string) : string
+    - LoadWithdrawals()
     + AddPart(amountText : string)
     + RemovePart(row : PartRow)
     + Save() : int
@@ -315,6 +318,17 @@ package "Domain Layer" {
     + GetAll() : Delivery [0..*]
   }
 
+  class WithdrawalRepository {
+    - fileName : string = "Withdrawals.csv"
+    - withdrawals : Withdrawal [0..*]
+    --
+    + WithdrawalRepository()
+    - Load()
+    - Save()
+    + Add(withdrawal : Withdrawal)
+    + GetByService(serviceId : int) : Withdrawal [0..*]
+  }
+
   class Employee {
     + Name : string
     + Initials : string
@@ -372,6 +386,16 @@ package "Domain Layer" {
     + Amount : int
     --
     + Delivery(date : DateTime, partName : string, supplier : string, amount : int)
+  }
+
+  class Withdrawal {
+    + Date : DateTime
+    + ServiceId : int
+    + PartName : string
+    + Amount : int
+    + Employee : string
+    --
+    + Withdrawal(date : DateTime, serviceId : int, partName : string, amount : int, employee : string)
   }
 
   class PartRow {
@@ -444,6 +468,7 @@ PartsGrabController -- PartRepository
 PartsGrabController -- ServiceRepository
 PartsGrabController -- CostumerRepository
 PartsGrabController -- EmployeeRepository
+PartsGrabController -- WithdrawalRepository
 PartsGrabController --- PartRow
 PartsGrabController --- ServiceRow
 PartsReceiveController -- PartRepository
@@ -462,4 +487,16 @@ CostumerRepository -- "0..*" Costumer
 ServiceRepository  -- "0..*" Service
 PartRepository -- "0..*" Part
 DeliveryRepository -- "0..*" Delivery
+WithdrawalRepository -- "0..*" Withdrawal
+
+' ---------- Domænerelationer ----------
+Costumer "1" - "*" Service
+note on link : Service.Customer = Costumer.PhoneNumber
+Service "*" - "0..1" Employee
+note on link : Service.Employee = Employee.Initials
+Service . ServiceStatus
+Service "1" - "*" Withdrawal
+note on link : Withdrawal.ServiceId = Service.ServiceId
+Withdrawal "*" - "1" Employee
+note on link : Withdrawal.Employee = Employee.Initials
 @enduml
