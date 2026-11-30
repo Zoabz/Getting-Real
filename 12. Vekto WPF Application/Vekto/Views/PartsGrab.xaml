@@ -90,15 +90,18 @@
             </StackPanel>
 
             <StackPanel Background="White" Margin="0,20,0,0">
-                <Label x:Name="lblRegistered" Content="Allerede registreret på service"
+                <!-- Servicenummeret kommer på overskriften, når der er valgt en service -->
+                <Label x:Name="lblRegistered" Content="{Binding SelectedService.Number, FallbackValue=''}"
+                       ContentStringFormat="Allerede registreret på service {0}"
                        FontSize="15" FontWeight="Bold" Margin="10"/>
 
                 <DataGrid x:Name="dgRegistered" MinHeight="100" Margin="10,0,10,10"
+                          ItemsSource="{Binding Withdrawals}"
                           AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
                           SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
                           Background="White" BorderBrush="LightGray">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Dato" Binding="{Binding Date}" Width="100"/>
+                        <DataGridTextColumn Header="Dato" Binding="{Binding Date, StringFormat=dd.MM.yyyy}" Width="100"/>
                         <DataGridTextColumn Header="Reservedel" Binding="{Binding PartName}" Width="*"/>
                         <DataGridTextColumn Header="Antal" Binding="{Binding Amount}" Width="60"/>
                         <DataGridTextColumn Header="Medarbejder" Binding="{Binding Employee}" Width="*"/>

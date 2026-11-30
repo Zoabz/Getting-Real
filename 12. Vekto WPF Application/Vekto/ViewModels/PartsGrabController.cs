@@ -11,17 +11,26 @@ namespace Vekto.ViewModels
         private ServiceRepository serviceRepository = new ServiceRepository();
         private CostumerRepository costumerRepository = new CostumerRepository();
         private EmployeeRepository employeeRepository = new EmployeeRepository();
+        private WithdrawalRepository withdrawalRepository = new WithdrawalRepository();
 
         public List<ServiceRow> Services { get; } = new List<ServiceRow>();
         public List<Employee> Employees { get; }
         public List<Part> Parts { get; }
         public ObservableCollection<PartRow> PartsList { get; } = new ObservableCollection<PartRow>();
 
+        // Udtag, der allerede er registreret på den valgte service
+        public ObservableCollection<Withdrawal> Withdrawals { get; } = new ObservableCollection<Withdrawal>();
+
         private ServiceRow? selectedService;
         public ServiceRow? SelectedService
         {
             get { return selectedService; }
-            set { selectedService = value; OnPropertyChanged(nameof(SelectedService)); }
+            set
+            {
+                selectedService = value;
+                OnPropertyChanged(nameof(SelectedService));
+                LoadWithdrawals();
+            }
         }
 
         private Employee? selectedEmployee;
@@ -62,6 +71,18 @@ namespace Vekto.ViewModels
             if (costumer == null)
                 return "Ukendt kunde";
             return costumer.Name;
+        }
+
+        // Viser den valgte services udtag med det nyeste øverst
+        private void LoadWithdrawals()
+        {
+            Withdrawals.Clear();
+
+            if (SelectedService == null)
+                return;
+
+            foreach (Withdrawal w in withdrawalRepository.GetByService(SelectedService.Number))
+                Withdrawals.Insert(0, w);
         }
 
         public void AddPart(string amountText)
@@ -114,10 +135,17 @@ namespace Vekto.ViewModels
                 throw new Exception("Tilføj mindst én reservedel til listen.");
 
             foreach (PartRow row in PartsList)
+            {
                 partRepository.TakeOut(row.Name, row.Amount);
+
+                Withdrawal withdrawal = new Withdrawal(DateTime.Now, SelectedService.Number,
+                    row.Name, row.Amount, SelectedEmployee.Initials);
+                withdrawalRepository.Add(withdrawal);
+            }
 
             int serviceNr = SelectedService.Number;
             PartsList.Clear();
+            LoadWithdrawals(); // Så det nye udtag vises med det samme
             return serviceNr;
         }
 
