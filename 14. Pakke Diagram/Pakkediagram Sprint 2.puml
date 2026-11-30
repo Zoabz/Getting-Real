@@ -1,0 +1,148 @@
+@startdot
+digraph P {
+  // Pakkediagram (PD) – Sprint 2 – Vekto WPF Application, logisk arkitektur
+  // Efter Larman kap. 13 og 34 (figur 13.2, 13.6, 34.2 og 34.3).
+  //  - Lagene står lodret: UI øverst, så Application, så Domain. Ingen pile opad.
+  //  - UI og Application er delt som menuen i MainWindow. Domain er delt som i Sprint 1.
+  //  - Afhængigheder er stiplede pile mod den pakke, der afhænges af.
+  // Graphviz (dot) i stedet for almindelig PlantUML, fordi positionerne skal være låste (pos="x,y!" = midten af kassen, y opad).
+  // Grafen skal hedde P (kort navn): ellers viser VS Codes forhåndsvisning (Alt+D) ikke billedet.
+  layout=neato
+  inputscale=72
+  splines=line
+  overlap=true
+  dpi=144
+  bgcolor=white
+  pad=0.15
+  node [shape=box fixedsize=true fontname="Arial" fontsize=13 color=black]
+
+  // ================= UI =================
+  UI_fane [label="UI" pos="70,889!" width=0.8333 height=0.3056]
+  UI [label="" pos="620,752!" width=16.1111 height=3.5]
+  MainWindow [pos="620,851!" width=1.6667 height=0.3611]
+
+  UI_Kunder_fane [label="Kunder og medarbejdere" pos="152.5,793!" width=2.2917 height=0.3056]
+  UI_Kunder [label="" pos="200,726!" width=3.6111 height=1.5556]
+  CreateEmployee [pos="200,757!" width=1.9444 height=0.3611]
+  CreateCostumer [pos="200,719!" width=1.9444 height=0.3611]
+
+  UI_Service_fane [label="Service" pos="435,793!" width=0.9722 height=0.3056]
+  UI_Service [label="" pos="620,726!" width=6.1111 height=1.5556]
+  CreateService [pos="520,757!" width=2.2222 height=0.3611]
+  CreateReceipt [pos="720,757!" width=2.2222 height=0.3611]
+  ServiceOverview [pos="520,719!" width=2.2222 height=0.3611]
+  PartsGrab [pos="720,719!" width=2.2222 height=0.3611]
+
+  UI_Lager_fane [label="Lager" pos="940,793!" width=0.8333 height=0.3056]
+  UI_Lager [label="" pos="1040,726!" width=3.6111 height=1.5556]
+  StockOverview [pos="980,757!" width=1.5278 height=0.3611]
+  CreatePart [pos="1100,757!" width=1.5278 height=0.3611]
+  PartsReceive [pos="980,719!" width=1.5278 height=0.3611]
+
+  // ================= Application =================
+  Application_fane [label="Application" pos="87.5,579!" width=1.3194 height=0.3056]
+  Application [label="" pos="620,455!" width=16.1111 height=3.1389]
+
+  App_Kunder_fane [label="Kunder og medarbejdere (UC1–UC2)" pos="187.5,543!" width=3.2639 height=0.3056]
+  App_Kunder [label="" pos="200,459!" width=3.6111 height=2.0278]
+  CreateEmployeeController [pos="200,507!" width=2.6389 height=0.3611]
+  CreateCostumerController [pos="200,469!" width=2.6389 height=0.3611]
+
+  App_Service_fane [label="Service (UC3–UC6)" pos="467.5,543!" width=1.875 height=0.3056]
+  App_Service [label="" pos="620,459!" width=6.1111 height=2.0278]
+  CreateServiceController [pos="515,507!" width=2.6389 height=0.3611]
+  CreateReceiptController [pos="725,507!" width=2.6389 height=0.3611]
+  ServiceOverviewController [pos="515,469!" width=2.6389 height=0.3611]
+  PartsGrabController [pos="725,469!" width=2.6389 height=0.3611]
+
+  App_Lager_fane [label="Lager (UC7–UC9)" pos="972.5,543!" width=1.7361 height=0.3056]
+  App_Lager [label="" pos="1040,459!" width=3.6111 height=2.0278]
+  StockOverviewController [pos="1040,507!" width=2.6389 height=0.3611]
+  CreatePartController [pos="1040,469!" width=2.6389 height=0.3611]
+  PartsReceiveController [pos="1040,431!" width=2.6389 height=0.3611]
+
+  // ================= Domain =================
+  Domain_fane [label="Domain" pos="75,259!" width=0.9722 height=0.3056]
+  Domain [label="" pos="620,135!" width=16.1111 height=3.1389]
+
+  Dom_Employeerelated_fane [label="Employee-related" pos="116.5,219!" width=1.7361 height=0.3056]
+  Dom_Employeerelated [label="" pos="160,135!" width=2.9444 height=2.0278]
+  EmployeeRepository [pos="160,181!" width=2.2222 height=0.3611]
+  Employee [pos="160,141!" width=2.2222 height=0.3611]
+
+  Dom_Costumerrelated_fane [label="Costumer-related" pos="342.5,219!" width=1.7361 height=0.3056]
+  Dom_Costumerrelated [label="" pos="386,135!" width=2.9444 height=2.0278]
+  CostumerRepository [pos="386,181!" width=2.2222 height=0.3611]
+  Costumer [pos="386,141!" width=2.2222 height=0.3611]
+
+  Dom_Servicerelated_fane [label="Service-related" pos="563.5,219!" width=1.5972 height=0.3056]
+  Dom_Servicerelated [label="" pos="612,135!" width=2.9444 height=2.0278]
+  ServiceRepository [pos="612,181!" width=2.2222 height=0.3611]
+  Service [pos="612,141!" width=2.2222 height=0.3611]
+  ServiceStatus [label="«enumeration»
+ServiceStatus" pos="612,94!" width=2.2222 height=0.5556]
+
+  Dom_Partrelated_fane [label="Part-related" pos="779.5,219!" width=1.3194 height=0.3056]
+  Dom_Partrelated [label="" pos="838,135!" width=2.9444 height=2.0278]
+  PartRepository [pos="838,181!" width=2.2222 height=0.3611]
+  Part [pos="838,141!" width=2.2222 height=0.3611]
+
+  Dom_Deliveryrelated_fane [label="Delivery-related" pos="1018,219!" width=1.6667 height=0.3056]
+  Dom_Deliveryrelated [label="" pos="1064,135!" width=2.9444 height=2.0278]
+  DeliveryRepository [pos="1064,181!" width=2.2222 height=0.3611]
+  Delivery [pos="1064,141!" width=2.2222 height=0.3611]
+
+  // ================= Afhængigheder (usynlige punkter styrer, hvor pilene starter og slutter) =================
+  node [shape=point style=invis label="" width=0.001 height=0.001]
+  edge [style=dashed arrowhead=open arrowsize=0.9]
+  // MainWindow -> UI::Kunder og medarbejdere
+  p1a [pos="560,851!"]; p1b [pos="250,851!"]; p1c [pos="250,782!"]
+  p1a -> p1b [arrowhead=none]
+  p1b -> p1c
+  // MainWindow -> UI::Service
+  p2a [pos="620,838!"]; p2b [pos="620,782!"]
+  p2a -> p2b
+  // MainWindow -> UI::Lager
+  p3a [pos="680,851!"]; p3b [pos="1040,851!"]; p3c [pos="1040,782!"]
+  p3a -> p3b [arrowhead=none]
+  p3b -> p3c
+  // UI::Kunder og medarbejdere -> Application::Kunder og medarbejdere
+  p4a [pos="320,670!"]; p4b [pos="320,532!"]
+  p4a -> p4b
+  // UI::Service -> Application::Service
+  p5a [pos="620,670!"]; p5b [pos="620,532!"]
+  p5a -> p5b
+  // UI::Lager -> Application::Lager
+  p6a [pos="1100,670!"]; p6b [pos="1100,532!"]
+  p6a -> p6b
+  // Application::Kunder og medarbejdere -> Employee-related
+  p7a [pos="200,386!"]; p7b [pos="200,208!"]
+  p7a -> p7b
+  // Application::Kunder og medarbejdere -> Costumer-related
+  p8a [pos="300,386!"]; p8b [pos="432,208!"]
+  p8a -> p8b
+  // Application::Service -> Employee-related
+  p9a [pos="430,386!"]; p9b [pos="240,208!"]
+  p9a -> p9b
+  // Application::Service -> Costumer-related
+  p10a [pos="500,386!"]; p10b [pos="478,208!"]
+  p10a -> p10b
+  // Application::Service -> Service-related
+  p11a [pos="640,386!"]; p11b [pos="655,208!"]
+  p11a -> p11b
+  // Application::Service -> Part-related
+  p12a [pos="770,386!"]; p12b [pos="860,208!"]
+  p12a -> p12b
+  // Application::Lager -> Part-related
+  p13a [pos="980,386!"]; p13b [pos="920,208!"]
+  p13a -> p13b
+  // Application::Lager -> Delivery-related
+  p14a [pos="1100,386!"]; p14b [pos="1110,208!"]
+  p14a -> p14b
+  // UI -> Domain
+  p15a [pos="1200,770!"]; p15b [pos="1230,770!"]; p15c [pos="1230,120!"]; p15d [pos="1200,120!"]
+  p15a -> p15b [arrowhead=none]
+  p15b -> p15c [arrowhead=none]
+  p15c -> p15d
+}
+@enddot
