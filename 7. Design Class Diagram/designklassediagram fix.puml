@@ -1,0 +1,399 @@
+@startuml
+' Designklassediagram (DCD) – Vekto
+' UI Layer - Application Layer (use case controllers) - Domain Layer (repositories + domæneklasser).
+' Klasse- og metodenavne er de samme som i koden (fx Costumer og CostumerRepository).
+
+left to right direction
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 140
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam package {
+  BorderStyle dashed
+  BorderColor black
+  BackgroundColor white
+  FontStyle plain
+  FontSize 14
+}
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+  ArrowColor black
+  FontStyle plain
+  StereotypeFontSize 11
+}
+skinparam note {
+  BackgroundColor white
+  BorderColor black
+}
+hide circle
+hide <<enumeration>> methods
+
+title DCD
+
+' =====================================================================
+package "UI Layer" {
+
+  class MainWindow {
+    - PageArea : ContentControl
+    --
+    + MainWindow()
+    - btnOpretMedarbejder_Click()
+    - btnOpretKunde_Click()
+    - btnOpretService_Click()
+  }
+
+  class CreateEmployee {
+    - controller : CreateEmployeeController
+    --
+    + CreateEmployee()
+    - btnCreate_Click()
+    - ShowCount()
+  }
+
+  class CreateCostumer {
+    - controller : CreateCostumerController
+    --
+    + CreateCostumer()
+    - btnCreate_Click()
+    - ShowCount()
+  }
+
+  class CreateService {
+    - controller : CreateServiceController
+    --
+    + CreateService()
+    - tbPhone_TextChanged()
+    - btnCreate_Click()
+  }
+
+  class CreateReceipt {
+    - controller : CreateReceiptController
+    --
+    + CreateReceipt()
+    + ShowService(serviceId : int)
+    - btnClose_Click()
+  }
+}
+
+' =====================================================================
+package "Application Layer" {
+
+  class CreateEmployeeController {
+    - employeeRepository : EmployeeRepository
+    + «get» employees : Employee[0..*]
+    --
+    + CreateEmployeeController()
+    + CreateEmployee(name : string, initials : string) : Employee
+  }
+
+  class CreateCostumerController {
+    - costumerRepository : CostumerRepository
+    + «get» costumers : Costumer[0..*]
+    --
+    + CreateCostumerController()
+    + CreateCostumer(name : string, phoneNumber : string) : Costumer
+  }
+
+  class CreateServiceController {
+    - costumerRepository : CostumerRepository
+    - serviceRepository : ServiceRepository
+    + «get» ErrorTypes : string[0..*]
+    --
+    + CreateServiceController()
+    + SearchCustomer(phoneNumber : string) : Costumer
+    + CreateService(phoneNumber : string,
+      brand : string, model : string,
+      errorType : string, description : string) : Service
+  }
+
+  class CreateReceiptController {
+    - servicerepository : ServiceRepository
+    - costumerRepository : CostumerRepository
+    - employeeRepository : EmployeeRepository
+    --
+    + SearchServices(searchText : string, status ServiceStatus) : Service[0..*]
+    + CreateReceiptController()
+    + GetService(serviceId : int) : Service
+    + GetCostumer(phoneNumber : string) : Costumer
+    + GetEmployee(initials : string) : Employee
+  }
+
+  class CreatePartController {
+    - partRepository : PartRepository
+    + «get» parts : Part[0..*]
+    --
+    + CreatePartController()
+    + CreatePart(name : string, supplier : string, minQuantityText : string)
+  }
+
+  class PartsGrabController {
+    - partRepository : PartRepository
+    - serviceRepository : ServiceRepository
+    - customerRepository : CostumerRepository
+    - employeeRepository : EmployeeRepository
+    + «get» services : ServiceRow [0..*]
+    + «get» employees : Employee [0..*]
+    + «get» parts : Part [0..*]
+    + «get» partsList : PartRow [0..*]
+    + SelectedService : ServiceRow
+    + SelectedEmployee : Employee
+    + SelectedPart : Part
+    --
+    + PartsGrabController()
+    - GetCustomerName(phoneNumber : string)
+    + AddPart(amountText : string)
+    + RemovePart(row : PartRow)
+    + Save() : int
+    + OnPropertyChanged()
+  }
+
+  class PartsReceiveController {
+    - partRepository : PartRepository
+    - deliveryRepository : DeliveryRepository
+    + <<get>> OrderList : StockRow [0..*]
+    + <<get>> Deliveries : Delivery [0..*]
+    + SelectedPart : StockRow
+    + Amount : string
+    --
+    + PartsReceiveController()
+    - LoadOrderList()
+    + Receive(amountText : string, date : DateTime) : Delivery
+    + <<event>> PropertyChanged : PropertyChangedEventHandler
+    # OnPropertyChanged(propertyName : string)
+  }
+
+  class MainViewModel {
+  }
+
+  class ServiceOverviewController {
+    - serviceRepository : ServiceRepository
+    - customerRepository : CostumerRepository
+    - employeeRepository : EmployeeRepository
+    + <<get>> Services : ServiceRow [0..*]
+    + <<get>> Employees : Employee [0..*]
+    --
+    + SelectedService : ServiceRow
+  }
+}
+
+' =====================================================================
+package "Domain Layer" {
+
+  class EmployeeRepository {
+    - fileName : string = "Employee.csv"
+    - employees : Employee[0..*]
+    --
+    + EmployeeRepository()
+    - Load()
+    - Save()
+    + Add(employee : Employee)
+    + Get(initials : string) : Employee
+    + GetAll() : Employee[0..*]
+  }
+
+  class CostumerRepository {
+    - fileName : string = "Costumer.csv"
+    - costumers : Costumer[0..*]
+    --
+    + CostumerRepository()
+    - Load()
+    - Save()
+    + Add(costumer : Costumer)
+    + Get(phoneNumber : string) : Costumer
+    + GetAll() : Costumer[0..*]
+  }
+
+  class ServiceRepository {
+    - fileName : string = "Service.csv"
+    - services : Service[0..*]
+    --
+    + ServiceRepository()
+    - InitializeRepository()
+    - Save()
+    + GetNextId() : int
+    + Add(serviceId : int, dropOffDate : DateTime,
+      brand : string, model : string,
+      errorType : string, description : string,
+      status : ServiceStatus, costumer : string) : Service
+    + Get(serviceId : int) : Service
+    + GetAll() : Service[0..*]
+    + Update(serviceId : int, status : ServiceStatus, description : string)
+    + RegisterCompletedWork(serviceId : int, employeeInititals : string, completedWork : string)
+    + Remove(serviceId : int)
+  }
+
+  class PartRepository {
+    - fileName : string = "Parts.csv"
+    - parts : Part [0..*]
+    --
+    + PartRepository()
+    - Load()
+    - Save()
+    + Add(part : Part)
+    + Get(name : string) : Part
+    + TakeOut(name : string, ammount : int)
+    + GetAll() : Part [0..*]
+  }
+
+  class DeliveryRepository {
+    - fileName : string = "Deliveries.csv"
+    - deliveries : Delivery [0..*]
+    --
+    + DeliveryRepository()
+    - Load()
+    - Save()
+    + Add(delivery : Delivery)
+    + GetAll() : Delivery [0..*]
+  }
+
+  class Employee {
+    + Name : string
+    + Initials : string
+    --
+    + Employee(name : string, initials : string)
+    + ToString() : string
+  }
+
+  class Part {
+    + Name : string
+    + Supplier : string
+    + Quantity : int
+    + MinQuantity : int
+    --
+    + Part(name : string, supplier : string, quantity : int, minQuantity : int)
+    + <<overide>> ToString() : string
+  }
+
+  class Costumer {
+    + Name : string
+    + PhoneNumber : string
+    --
+    + Costumer(name : string, phoneNumber : string)
+    + ToString() : string
+  }
+
+  class Service {
+    + ServiceId : int
+    + DropOffDate : DateTime
+    + Brand : string
+    + Model : string
+    + ErrorType : string
+    + Description : string
+    + Status : ServiceStatus
+    + Customer : string
+    + CompletedWork : string
+    + Employee : string
+    + ClosedDate : DateTime[0..1]
+    --
+    + Service(serviceId : int, dropOffDate : DateTime,
+      brand : string, model : string,
+      errorType : string, description : string,
+      customer : string)
+  }
+
+  enum ServiceStatus <<enumeration>> {
+    Open
+    Closed
+  }
+
+  class Delivery {
+    + Date : DateTime
+    + PartName : string
+    + Supplier : string
+    + Amount : int
+    --
+    + Delivery(date : DateTime, partName : string, supplier : string, amount : int)
+  }
+
+  class PartRow {
+    + Name : string = ""
+    + Supplier : string = ""
+    + InStock : int
+    + Amount : int
+  }
+
+  class StockRow {
+    + Name : string = ""
+    + Supplier : string = ""
+    + Quantity : int
+    + MinQuantity : int
+    + Missing : int
+    + Status : string
+    + <<override>> ToString() : string
+  }
+
+  class ServiceRow {
+    + Number : string
+    + Costumer : string
+    + Phone : string
+    + Bike : string
+    + ErrorType : string
+    + Description : string
+    + Status : string
+    + <<override>> ToString() : string
+  }
+}
+
+' Layout: "-" = samme kolonne, "--" = næste kolonne. Ingen pilespidser, kun streger.
+
+' ---------- UI Layer (samme kolonne) ----------
+MainWindow - CreateEmployee
+MainWindow - CreateCostumer
+MainWindow - CreateService
+CreateService - CreateReceipt
+
+' ---------- UI Layer - controller ----------
+CreateEmployee -- CreateEmployeeController
+CreateCostumer -- CreateCostumerController
+CreateService  -- CreateServiceController
+CreateReceipt  -- CreateReceiptController
+MainWindow -[hidden]- MainViewModel
+MainWindow -[hidden]- CreatePartController
+MainWindow -[hidden]- PartsGrabController
+MainWindow -[hidden]- PartsReceiveController
+
+' ---------- Application Layer (samme kolonne) ----------
+MainViewModel - ServiceOverviewController
+
+' ---------- Controller - repository / række-klasse ----------
+CreateEmployeeController -- EmployeeRepository
+CreateCostumerController -- CostumerRepository
+CreateServiceController  -- CostumerRepository
+CreateServiceController  -- ServiceRepository
+CreateReceiptController  -- ServiceRepository
+CreateReceiptController  -- CostumerRepository
+CreateReceiptController  -- EmployeeRepository
+CreatePartController -- PartRepository
+PartsGrabController -- PartRepository
+PartsGrabController -- ServiceRepository
+PartsGrabController -- CostumerRepository
+PartsGrabController -- EmployeeRepository
+PartsGrabController --- PartRow
+PartsReceiveController -- PartRepository
+PartsReceiveController -- DeliveryRepository
+PartsReceiveController --- StockRow
+ServiceOverviewController -- ServiceRepository
+ServiceOverviewController -- CostumerRepository
+ServiceOverviewController -- EmployeeRepository
+ServiceOverviewController --- ServiceRow
+
+' ---------- Repository - domæneklasse ----------
+EmployeeRepository -- "0..*" Employee
+CostumerRepository -- "0..*" Costumer
+ServiceRepository  -- "0..*" Service
+PartRepository -- "0..*" Part
+DeliveryRepository -- "0..*" Delivery
+
+' ---------- Domænerelationer ----------
+Costumer "1" - "*" Service
+note on link : Service.Customer = Costumer.PhoneNumber
+Service "*" - "0..1" Employee
+note on link : Service.Employee = Employee.Initials
+Service . ServiceStatus
+@enduml
