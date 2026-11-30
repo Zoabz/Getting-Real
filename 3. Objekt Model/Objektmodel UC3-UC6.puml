@@ -1,0 +1,53 @@
+@startdot
+digraph objektmodel {
+  graph [bgcolor=white, nodesep=0.8, ranksep=0.75]
+  edge [dir=none, color=black]
+
+  // Klasser (overskrifter)
+  node [shape=plaintext, fixedsize=true, width=1.7, height=0.3, fontname="Arial", fontsize=12, fontcolor=black]
+  h1_ [label="Kunde"]
+  h2_ [label="Service"]
+  h3_ [label="Service Oversigt"]
+  h4_ [label="Medarbejder"]
+  h5_ [label="Udtag"]
+
+  // Objekter (kun værdier)
+  node [shape=circle, width=1.7, height=1.7, fontsize=11, color=black]
+  Kunde [label="Frederik Eriksen\n+4523129428"]
+  Service [label="1001\n03-11-2026\nTrek\nFX 2\nBremser\nBremser hviner\nSkiftet klodser\nLukket"]
+  Service2 [label="1002\n04-11-2026\nKildemoes\nCity\nBremser\nSlap bremse\n-\nÅben"]
+  ServiceOversigt [label="John Pedersen\n1001\nSkiftet klodser"]
+  ServiceOversigt2 [label="Lise Madsen\n-\n-"]
+  Medarbejder [label="John Pedersen\nJP"]
+  Medarbejder2 [label="Lise Madsen\nLM"]
+  Udtag [label="03-11-2026\n2"]
+  Udtag2 [label="04-11-2026\n1"]
+
+  // Rækker og kolonner (usynlige linjer)
+  { rank=same; h1_; h2_; h3_; h4_; h5_ }
+  { rank=same; Kunde; Service; ServiceOversigt; Medarbejder; Udtag }
+  { rank=same; Service2; ServiceOversigt2; Medarbejder2; Udtag2 }
+  h1_ -> h2_ -> h3_ -> h4_ -> h5_ [style=invis]
+  h1_ -> Kunde [style=invis, weight=10]
+  h2_ -> Service [style=invis, weight=10]
+  Service -> Service2 [style=invis, weight=10]
+  h3_ -> ServiceOversigt [style=invis, weight=10]
+  ServiceOversigt -> ServiceOversigt2 [style=invis, weight=10]
+  h4_ -> Medarbejder [style=invis, weight=10]
+  Medarbejder -> Medarbejder2 [style=invis, weight=10]
+  h5_ -> Udtag [style=invis, weight=10]
+  Udtag -> Udtag2 [style=invis, weight=10]
+
+  // Links
+  Kunde -> Service
+  Kunde -> Service2 [constraint=false]
+  Service:s -> Medarbejder:s [constraint=false]
+  ServiceOversigt -> Medarbejder
+  ServiceOversigt2 -> Medarbejder2
+  Medarbejder -> Udtag
+  Service:n -> Udtag:n [constraint=false]
+  Medarbejder2 -> Udtag2
+  Service2:s -> Udtag2:s [constraint=false]
+  // diagram-builder: {"type":"object","style":"ucl","n":{"Kunde":[0,0],"Service":[240,0],"Service2":[240,220],"ServiceOversigt":[480,0],"ServiceOversigt2":[480,220],"Medarbejder":[730,0],"Medarbejder2":[730,220],"Udtag":[970,0],"Udtag2":[970,220]},"v":{"2":[570,260],"6":[690,-140],"8":[690,520]}}
+}
+@enddot
