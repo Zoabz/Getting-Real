@@ -14,9 +14,9 @@ skinparam rectangle {
 }
 
 rectangle "Opret service (03)" as P03
-rectangle "Service oversigt  (07)" as P05
+rectangle "Service oversigt (07)" as P07
 rectangle "Service kvittering\n(dialog, 04)" as D04
 
 P03 <--> D04 : Opret /\nLuk
-P05 <--> D04 : Vis kvittering eller dobbeltklik /\nLuk
+P07 <--> D04 : Vis kvittering /\nLuk
 @enduml

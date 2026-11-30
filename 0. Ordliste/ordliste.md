@@ -32,7 +32,7 @@ Ordlisten samler de begreber, vi bruger i projektet, så vi og Vekto bruger de s
 | **Fejlbeskrivelse** | Fritekst om, hvad der er galt med cyklen (UC3). |
 | **Status** | Reparationens aktuelle tilstand. Starter som *Åben* (UC3) og bliver *Lukket*, når udført arbejde er gemt (UC5). For en bestilling beskriver status, hvor langt den er. |
 | **Åben / Lukket** | De to statusværdier for en reparation i prototypen. |
-| **Servicekvittering** | Dialogboks, der vises med reparationens oplysninger, når en reparation er oprettet (UC3). Også navnet på fanen med tabellen over alle reparationer (UC4). |
+| **Servicekvittering** | Dialogboks, der vises med reparationens oplysninger, når en reparation er oprettet (UC3, UC4). |
 | **Udført arbejde** | Beskrivelse af det arbejde, en mekaniker har udført på en reparation (UC5). Når det gemmes, lukkes reparationen. |
 
 ## Reservedele og lager

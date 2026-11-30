@@ -7,36 +7,31 @@
 | **Virkefelt** | Vekto værkstedssystem (WPF-prototype) |
 | **Niveau** | Brugermål |
 | **Primær aktør** | Medarbejder (mekaniker eller ejer) |
-| **Mål** | At give overblik over alle reparationsordrer og deres status, så medarbejderne kan se, hvilke cykler der skal repareres, uden at gå efter håndskrevne mærker. |
-| **Interessenter** | **Peter:** Vil have overblik over alle reparationer og deres status. **Mekanikerne:** Vil kunne se, hvilke cykler der skal repareres, og hvad fejlen er. **Kunderne:** Vil have cyklen færdig til den aftalte tid. |
-| **Før-tilstand** | Programmet er startet. Der findes mindst én reparationsordre ([UC3](UC3%20Opret%20Service.md)). |
-| **Efter-tilstand** | Oversigten er vist. Ingen data er ændret. |
+| **Mål** | At vise en kvittering for den service, der lige er oprettet, sammen med kunden, så medarbejderen kan se, at oplysningerne er registreret korrekt. |
+| **Interessenter** | **Mekanikerne:** Vil kunne se, at servicen er oprettet, og hvilket nummer den har fået. **Kunderne:** Vil have, at navn, telefonnummer, cykel og fejl er registreret korrekt. |
+| **Før-tilstand** | En service er lige blevet oprettet ([UC3](UC3%20Opret%20Service.md)). |
+| **Efter-tilstand** | Kvitteringen er vist. Ingen data er ændret. |
 
 ## Hovedscenarie
 
-1. Brugeren vælger *Service Kvittering*.
-2. Systemet viser en tabel med alle reparationsordrer og kolonnerne *Service-id*, *Kundenavn*, *Kunde tlf*, *Model/mærke* (fx Hyundai i30), *Fejltype*, *Beskrivelse*, *Udført* (det udførte arbejde, UC5) og *Status*.
-3. Brugeren sorterer eller filtrerer listen på status. 
-4. Brugeren vælger en reparationsordre.
-5. Systemet viser ordrens detaljer, herunder de reservedele der er brugt på den (UC6).
-6. Brugeren lukker detaljerne og vender tilbage til oversigten.
+1. Medarbejderen har oprettet en service (UC3 trin 7).
+2. Systemet viser kvitteringen i en dialogboks med *Service nr.*, *Oprettet*, *Status*, *Kunde navn*, *Kunde tlf*, *Mærke - model*, *Fejltype* og *Beskrivelse*.
+3. Medarbejderen kontrollerer oplysningerne.
+4. Medarbejderen trykker **Luk**, og systemet lukker dialogboksen og vender tilbage til *Opret Service*.
 
 ## Udvidelser
 
-- **2a. Der findes ingen reparationsordrer:** Systemet viser en tom oversigt med en besked om, at der ikke er oprettet nogen ordrer endnu.
-- **3a. Ingen ordrer passer til filteret:** Systemet viser en besked og tilbyder at nulstille filteret.
+- **2a. Servicen findes ikke:** Systemet viser i dialogboksen, at servicen ikke blev fundet.
 
 ## Specielle krav
 
 - Data læses fra tekstfiler.
-- Oversigten opdateres, når en ny reparationsordre oprettes (UC3), og når udført arbejde (UC5) og reservedelsforbrug (UC6) registreres.
-- Kolonnerne følger To-Do Listen.
 
-## Skærmbillede (fane: Service Kvittering)
+## Skærmbillede (dialogboks: Service Kvittering)
 
-Tabel med kolonnerne: Service Id, Kunde Navn, Kunde tlf, Model/mærke (fx Hyundai – I30), Fejltype, Beskrivelse, Udført, Status.
+Viser: **Service nr.**, **Oprettet**, **Status**, **Kunde navn**, **Kunde tlf**, **Mærke - model**, **Fejltype**, **Beskrivelse**, knap **Luk**.
 
 ## Relaterede begreber og artefakter
 
-- Begreber: Servicekvittering, Status, Udført arbejde (se [ordliste](../0.%20Ordliste/ordliste.md))
-- Viser data fra: UC3, UC5, UC6
+- Begreber: Servicekvittering, Status (se [ordliste](../0.%20Ordliste/ordliste.md))
+- Bruges af: UC3 (viser altid kvitteringen, når servicen er oprettet)

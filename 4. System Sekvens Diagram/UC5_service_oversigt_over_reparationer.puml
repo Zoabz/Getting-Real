@@ -22,6 +22,10 @@ skinparam participant {
 actor ":Mekaniker"
 participant ":System" as System
 
+":Mekaniker" -> System : visServiceOversigt()
+
+System --> ":Mekaniker" : serviceliste: serviceId, kundenavn, mærke - model, status
+
 ":Mekaniker" -> System : vælgService(serviceId)
 
 System --> ":Mekaniker" : kundenavn, kundeTlf, mærke - model, fejltype, beskrivelse,\nregistrerede reservedele

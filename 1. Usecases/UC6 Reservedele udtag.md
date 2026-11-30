@@ -51,6 +51,6 @@
 
 - Begreber: Udtag, Beholdning, Reparation (se [ordliste](../0.%20Ordliste/ordliste.md))
 - Forudsætter: UC1, UC3, UC8
-- Påvirker: UC4 (viser forbrug på ordren), UC7 (beholdning og bestillingsliste)
+- Påvirker: UC7 (beholdning og bestillingsliste)
 - Første sprint starter med UC3 og UC6.
 - Se [SSD for UC6](../4.%20System%20Sekvens%20Diagram/UC6_reservedele_udtag.puml) og [systemoperationskontrakter](../5.%20System%20Operations%20Kontrakt/SOK%20UC6%20Reservedele%20udtag.md).

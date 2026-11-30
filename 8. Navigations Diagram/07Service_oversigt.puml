@@ -15,6 +15,8 @@ skinparam rectangle {
 
 rectangle "Hovedvindue (00)" as H
 rectangle "Service oversigt (07)" as P
+rectangle "Service kvittering\n(dialog, 04)" as D04
 
 H <--> P : Service oversigt /\nAnden side i menuen
+P <-> D04 : Vis kvittering /\nLuk
 @enduml

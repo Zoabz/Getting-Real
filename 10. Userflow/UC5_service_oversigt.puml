@@ -3,8 +3,9 @@
 title UC5 - Service oversigt over reparationer
 start
 :Vælg »Service oversigt« i sidebaren;
+:Vis tabellen »Alle services«;
 :Vælg service »1001 · Frederik Eriksen ·
-Hyundai - I30« eller klik på den under »Åbne
+Hyundai - I30« eller klik på den under »Alle
 services«;
 :Vis kunde, bil, fejltype, beskrivelse og
 reservedele for servicen;
@@ -20,6 +21,6 @@ arbejde.« øverst på siden;
 endwhile (Nej)
 :Gem det udførte arbejde og sæt status til Lukket;
 :Vis »Service 1001 er gemt, og status er ændret
-til Lukket.« og fjern servicen fra »Åbne services«;
+til Lukket.« og opdatér status i tabellen »Alle services«;
 stop
 @enduml
