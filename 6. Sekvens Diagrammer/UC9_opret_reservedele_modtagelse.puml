@@ -25,6 +25,8 @@ title SD UC9 - Receive
 
 participant ":PartsReceive" as V
 participant ":PartsReceiveController" as C
+participant "OrderList : ObservableCollection<StockRow>" as OL
+participant "Deliveries : ObservableCollection<Delivery>" as DE
 participant ":PartRepository" as PR
 participant ":DeliveryRepository" as DR
 
@@ -49,7 +51,7 @@ else else
     alt part == null
         C <<-- PR : Exception
         V <<-- C : Exception
-    else
+    else else
         PR -> PR : Save()
         activate PR
         deactivate PR
@@ -62,15 +64,30 @@ else else
         activate DR
         deactivate DR
         deactivate DR
+        C -> DE : Insert(0, delivery)
+        activate DE
+        deactivate DE
+        C -> C : SelectedPart = null
+        activate C
+        deactivate C
+        C -> C : Amount = ""
+        activate C
+        deactivate C
         C -> C : LoadOrderList()
         activate C
+        C -> OL : Clear()
+        activate OL
+        deactivate OL
         C -> PR : parts = GetAll()
         activate PR
         deactivate PR
         loop for each Part p in parts
             opt p.Quantity < p.MinQuantity
                 create participant ":StockRow" as RW
-                C -->> RW : OrderList[i] = «create»
+                C -->> RW : row = «create»
+                C -> OL : Add(row)
+                activate OL
+                deactivate OL
             end
         end
         deactivate C

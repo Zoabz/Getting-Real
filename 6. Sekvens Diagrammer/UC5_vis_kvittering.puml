@@ -33,13 +33,17 @@ V -> C : GetSelectedServiceNr()
 activate C
 alt SelectedService == null
     V <<-- C : Exception
-else
+else else
     V <<-- C : serviceNr
     deactivate C
     create D
     V -->> D : receipt = «create»
-    V -> D : ShowService(serviceNr)
     ref over D : SD UC4 - CreateReceipt
+    V -> D : ShowService(serviceNr)
+    ref over D : SD UC4 - ShowService
+    V -> D : ShowDialog()
+    ref over D : SD UC4 - ShowDialog
+    V <<-- D : true
 end
 deactivate V
 @enduml

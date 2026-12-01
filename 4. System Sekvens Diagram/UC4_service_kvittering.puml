@@ -12,6 +12,8 @@ hide footbox
 skinparam monochrome true
 skinparam shadowing false
 skinparam backgroundColor white
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceReferenceHeaderBackgroundColor white
 skinparam actor {
   BackgroundColor white
 }
@@ -25,9 +27,9 @@ participant ":System" as System
 ":Mekaniker" -> System : visServiceKvittering(servicenummer)
 
 alt servicen findes ikke
-  System --> ":Mekaniker" : fejlbesked
+  System -->> ":Mekaniker" : fejlbesked
 else servicen findes
-  System --> ":Mekaniker" : servicenummer, oprettet, status, kundenavn, kundeTlf,\nmærke - model, fejltype, beskrivelse
+  System -->> ":Mekaniker" : servicenummer, indleveringsdato, status, kundenavn, telefonnummer,\nmærke - model, fejltype, fejlbeskrivelse
 end
 
 @enduml

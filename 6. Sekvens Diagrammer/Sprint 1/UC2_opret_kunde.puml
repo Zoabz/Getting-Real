@@ -25,6 +25,7 @@ title SD UC2 - CreateCostumer
 
 participant ":CreateCostumer" as V
 participant ":CreateCostumerController" as C
+participant "Costumers : ObservableCollection<Costumer>" as CL
 participant ":CostumerRepository" as R
 
 [-> V : btnCreate_Click()
@@ -41,7 +42,7 @@ else else
     deactivate R
     alt found != null
         V <<-- C : Exception
-    else
+    else else
         create participant ":Costumer" as K
         C -->> K : costumer = «create»(name, phoneNumber)
         C -> R : Add(costumer)
@@ -50,6 +51,9 @@ else else
         activate R
         deactivate R
         deactivate R
+        C -> CL : Add(costumer)
+        activate CL
+        deactivate CL
         V <<-- C : costumer
         deactivate C
         V -> V : ShowCount()

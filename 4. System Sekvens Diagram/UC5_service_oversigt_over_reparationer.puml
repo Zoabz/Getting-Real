@@ -12,6 +12,8 @@ hide footbox
 skinparam monochrome true
 skinparam shadowing false
 skinparam backgroundColor white
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceReferenceHeaderBackgroundColor white
 skinparam actor {
   BackgroundColor white
 }
@@ -24,18 +26,18 @@ participant ":System" as System
 
 ":Mekaniker" -> System : visServiceOversigt()
 
-System --> ":Mekaniker" : serviceliste: servicenummer, kundenavn, mærke - model, status
+System -->> ":Mekaniker" : serviceliste: servicenummer, kundenavn, mærke - model, status
 
 ":Mekaniker" -> System : vælgService(servicenummer)
 
-System --> ":Mekaniker" : kundenavn, kundeTlf, mærke - model, fejltype, beskrivelse
+System -->> ":Mekaniker" : kundenavn, telefonnummer, mærke - model, fejltype, fejlbeskrivelse
 
 ":Mekaniker" -> System : registrerUdførtArbejde(servicenummer,\nmedarbejderInitialer, beskrivelse)
 
 alt service, medarbejder eller beskrivelse mangler, eller servicen er lukket
-  System --> ":Mekaniker" : fejlbesked
+  System -->> ":Mekaniker" : fejlbesked
 else else
-  System --> ":Mekaniker" : Status = "Lukket", serviceliste
+  System -->> ":Mekaniker" : status, serviceliste
 end
 
 @enduml

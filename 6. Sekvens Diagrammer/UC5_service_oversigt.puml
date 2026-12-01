@@ -25,6 +25,7 @@ title SD UC5 - RegisterCompletedWork
 
 participant ":ServiceOverview" as V
 participant ":ServiceOverviewController" as C
+participant "Services : ObservableCollection<ServiceRow>" as SL
 participant ":ServiceRepository" as SR
 participant ":CostumerRepository" as KR
 
@@ -34,10 +35,10 @@ V -> C : RegisterCompletedWork(tbCompletedWork.Text)
 activate C
 C -> C : serviceNr = GetSelectedServiceNr()
 activate C
-deactivate C
 alt SelectedService == null
     V <<-- C : Exception
-else
+else else
+    deactivate C
     C -> SR : service = Get(serviceNr)
     activate SR
     deactivate SR
@@ -61,19 +62,31 @@ else
         deactivate SR
         C -> C : LoadServices()
         activate C
+        C -> SL : Clear()
+        activate SL
+        deactivate SL
         C -> SR : services = GetAll()
         activate SR
         deactivate SR
         loop for each Service s in services
             create participant ":ServiceRow" as RW
-            C -->> RW : Services[i] = «create»
-            C -> C : Services[i].Customer = GetCostumerName(s.Customer)
+            C -->> RW : row = «create»
+            C -> C : row.Customer = GetCostumerName(s.Customer)
             activate C
             C -> KR : costumer = Get(phoneNumber)
             activate KR
             deactivate KR
             deactivate C
+            C -> SL : Add(row)
+            activate SL
+            deactivate SL
         end
+        deactivate C
+        C -> C : SelectedService = null
+        activate C
+        deactivate C
+        C -> C : SelectedEmployee = null
+        activate C
         deactivate C
         V <<-- C : serviceNr
         deactivate C

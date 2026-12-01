@@ -25,6 +25,7 @@ title SD UC8 - CreatePart
 
 participant ":CreatePart" as V
 participant ":CreatePartController" as C
+participant "Parts : ObservableCollection<Part>" as PL
 participant ":PartRepository" as R
 
 [-> V : btnCreate_Click()
@@ -43,7 +44,7 @@ else else
     deactivate R
     alt found != null
         V <<-- C : Exception
-    else
+    else else
         create participant ":Part" as P
         C -->> P : part = «create»(name, supplier, 0, minQuantity)
         C -> R : Add(part)
@@ -52,6 +53,9 @@ else else
         activate R
         deactivate R
         deactivate R
+        C -> PL : Add(part)
+        activate PL
+        deactivate PL
         V <<-- C : part
         deactivate C
     end

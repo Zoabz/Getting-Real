@@ -12,6 +12,8 @@ hide footbox
 skinparam monochrome true
 skinparam shadowing false
 skinparam backgroundColor white
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceReferenceHeaderBackgroundColor white
 skinparam actor {
   BackgroundColor white
 }
@@ -19,15 +21,15 @@ skinparam participant {
   BackgroundColor white
 }
 
-actor ":Mekaniker"
+actor ":Medarbejder"
 participant ":System" as System
 
-":Mekaniker" -> System : opretReservedel(navn, leverandør, minimumsantal)
+":Medarbejder" -> System : opretReservedel(navn, leverandør, minimumsantal)
 
 alt oplysninger mangler, minimumsantal er ugyldigt, eller navnet findes allerede
-  System --> ":Mekaniker" : fejlbesked
+  System -->> ":Medarbejder" : fejlbesked
 else else
-  System --> ":Mekaniker" : navn, antal på lager = 0
+  System -->> ":Medarbejder" : navn, antal på lager = 0
 end
 
 @enduml

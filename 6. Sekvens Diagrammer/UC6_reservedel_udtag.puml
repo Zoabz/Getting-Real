@@ -27,8 +27,9 @@ participant ":PartsGrab" as V
 participant ":PartsGrabController" as C
 participant "PartsList : ObservableCollection<PartRow>" as PL
 participant ":PartRepository" as PR
+participant ":WithdrawalRepository" as WR
+participant "Withdrawals : ObservableCollection<Withdrawal>" as WL
 
-' The code does not store the used parts on the Service (UC6 step 7), only the stock
 [-> V : btnSave_Click()
 activate V
 V -> C : Save()
@@ -46,14 +47,41 @@ else else
         PR -> PR : part = Get(name)
         activate PR
         deactivate PR
-        PR -> PR : Save()
-        activate PR
-        deactivate PR
-        deactivate PR
+        alt part == null or part.Quantity < amount
+            C <<-- PR : Exception
+            V <<-- C : Exception
+        else else
+            PR -> PR : Save()
+            activate PR
+            deactivate PR
+            deactivate PR
+            create participant ":Withdrawal" as W
+            C -->> W : withdrawal = «create»(DateTime.Now, SelectedService.Number,\nrow.Name, row.Amount, SelectedEmployee.Initials)
+            C -> WR : Add(withdrawal)
+            activate WR
+            WR -> WR : Save()
+            activate WR
+            deactivate WR
+            deactivate WR
+        end
     end
     C -> PL : Clear()
     activate PL
     deactivate PL
+    C -> C : LoadWithdrawals()
+    activate C
+    C -> WL : Clear()
+    activate WL
+    deactivate WL
+    C -> WR : result = GetByService(SelectedService.Number)
+    activate WR
+    deactivate WR
+    loop for each Withdrawal w in result
+        C -> WL : Insert(0, w)
+        activate WL
+        deactivate WL
+    end
+    deactivate C
     V <<-- C : serviceNr
     deactivate C
 end

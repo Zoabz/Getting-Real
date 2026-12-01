@@ -1,9 +1,9 @@
-**# CO1 – opretMedarbejder**
+# CO1 – opretMedarbejder
 
 | Felt | Hvad skriver vi |
 |---|---|
 | Nummer | CO1 |
-| Operation | opretMedarbejder(navn, initialer) |
+| Operation | opretMedarbejder(navn: String, initialer: String) |
 | Krydsreferencer | UC1 Opret Medarbejder |
-| Forudsætninger | Programmet er startet. Navn og initialer er udfyldt. Der findes ikke allerede en Medarbejder med de samme initialer. |
-| Slutbetingelser | En Medarbejder-instans m blev oprettet.<br>m.navn blev sat til navn.<br>m.initialer blev sat til initialer.<br>m blev tilføjet til systemets medarbejdere, så m kan vælges på services og reservedelsforbrug. |
+| Forudsætninger | Ingen. |
+| Slutbetingelser | **Ved gyldigt input:**<br>En Medarbejder-instans m blev oprettet.<br>m.navn blev sat til navn.<br>m.initialer blev sat til initialer.<br><br>**Hvis navn eller initialer mangler, eller initialerne findes allerede:**<br>Der blev ikke oprettet en Medarbejder. Intet blev ændret. |

@@ -21,7 +21,7 @@ skinparam sequenceParticipant underline
 skinparam defaultFontName Arial
 hide footbox
 skinparam SequenceReferenceHeaderBackgroundColor white
-title SD UC4 - CreateReceipt
+title SD UC4 - ShowService
 
 participant ":CreateReceipt" as D
 participant ":CreateReceiptController" as C
@@ -53,13 +53,5 @@ opt service != null
         deactivate C
     end
 end
-deactivate D
-
-[-> D : ShowDialog()
-activate D
-[-> D : btnClose_Click()
-activate D
-deactivate D
-[<<-- D : true
 deactivate D
 @enduml

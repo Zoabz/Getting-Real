@@ -12,6 +12,8 @@ hide footbox
 skinparam monochrome true
 skinparam shadowing false
 skinparam backgroundColor white
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceReferenceHeaderBackgroundColor white
 skinparam actor {
   BackgroundColor white
 }
@@ -19,11 +21,11 @@ skinparam participant {
   BackgroundColor white
 }
 
-actor ":Mekaniker"
+actor ":Medarbejder"
 participant ":System" as System
 
-":Mekaniker" -> System : visLagerOgBestilling()
+":Medarbejder" -> System : visLagerOgBestilling()
 
-System --> ":Mekaniker" : lageroversigt: navn, antal på lager, minimum, status,\nbestillingsliste: navn, leverandør, antal på lager, minimum, mangler
+System -->> ":Medarbejder" : lageroversigt: navn, antal på lager, minimum, status,\nbestillingsliste: navn, leverandør, antal på lager, minimum, mangler
 
 @enduml

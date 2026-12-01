@@ -12,6 +12,8 @@ hide footbox
 skinparam monochrome true
 skinparam shadowing false
 skinparam backgroundColor white
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceReferenceHeaderBackgroundColor white
 skinparam actor {
   BackgroundColor white
 }
@@ -24,30 +26,32 @@ participant ":System" as System
 
 ":Mekaniker" -> System : vælgService(servicenummer)
 
-System --> ":Mekaniker" : allerede registrerede reservedele
+System -->> ":Mekaniker" : allerede registrerede reservedele
 
-loop flere reservedele skal tilføjes
-  ":Mekaniker" -> System : tilføjReservedel(reservedel, antal)
-  
-  alt reservedel mangler, antal er ikke et positivt helt tal, eller ikke nok på lager
-    System --> ":Mekaniker" : fejlbesked
-  else else
-    System --> ":Mekaniker" : reservedele på listen
+loop udtaget er ikke registreret eller afbrudt
+  loop udtagslisten skal ændres
+    alt reservedel skal tilføjes
+      ":Mekaniker" -> System : tilføjReservedel(reservedelNavn, antal)
+
+      alt reservedel mangler, antal er ikke et positivt helt tal, eller ikke nok på lager
+        System -->> ":Mekaniker" : fejlbesked
+      else else
+        System -->> ":Mekaniker" : reservedele på listen
+      end
+    else linje skal fjernes
+      ":Mekaniker" -> System : fjernReservedel(reservedelNavn)
+
+      System -->> ":Mekaniker" : reservedele på listen
+    end
   end
-  
-end
-loop en linje skal fjernes
-  ":Mekaniker" -> System : fjernReservedel(reservedel)
-  
-  System --> ":Mekaniker" : reservedele på listen
-  
-end
-":Mekaniker" -> System : registrerReservedeludtag(servicenummer,\nmedarbejderInitialer, udtagsliste)
 
-alt service, medarbejder eller reservedele mangler, eller ikke nok på lager
-  System --> ":Mekaniker" : fejlbesked
-else else
-  System --> ":Mekaniker" : registrerede reservedele, reservedele der skal bestilles
+  ":Mekaniker" -> System : registrerReservedeludtag(servicenummer,\nmedarbejderInitialer, udtagsliste)
+
+  alt service, medarbejder eller reservedele mangler, eller ikke nok på lager
+    System -->> ":Mekaniker" : fejlbesked
+  else else
+    System -->> ":Mekaniker" : registrerede reservedele
+  end
 end
 
 @enduml

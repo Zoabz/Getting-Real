@@ -12,6 +12,8 @@ hide footbox
 skinparam monochrome true
 skinparam shadowing false
 skinparam backgroundColor white
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceReferenceHeaderBackgroundColor white
 skinparam actor {
   BackgroundColor white
 }
@@ -24,14 +26,19 @@ participant ":System" as System
 
 ":Mekaniker" -> System : søgKunde(telefonnummer)
 
-System --> ":Mekaniker" : kundenavn, telefonnummer
+alt kunden findes ikke
+  System -->> ":Mekaniker" : besked om, at kunden ikke findes
+  ref over ":Mekaniker", System : UC2 - Opret Kunde I Butikken
+else else
+  System -->> ":Mekaniker" : kundenavn, telefonnummer
+end
 
 ":Mekaniker" -> System : opretService(telefonnummer, mærke, model, fejltype, fejlbeskrivelse)
 
 alt kunden findes ikke, eller oplysninger mangler
-  System --> ":Mekaniker" : fejlbesked
+  System -->> ":Mekaniker" : fejlbesked
 else else
-  System --> ":Mekaniker" : servicenummer, Status = "Åben"
+  System -->> ":Mekaniker" : servicenummer, status
   ref over ":Mekaniker", System : UC4 - Service Kvittering
 end
 

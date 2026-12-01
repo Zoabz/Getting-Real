@@ -1,0 +1,42 @@
+@startuml
+' SD in the same style as the RegisterGuest SD (Pr20)
+' Based on Views/PartsReceive in the Vekto application
+skinparam roundcorner 0
+skinparam style strictuml
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ArrowColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceReferenceBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam ActivationBackgroundColor white
+skinparam shadowing false
+skinparam sequenceParticipant underline
+skinparam defaultFontName Arial
+hide footbox
+skinparam SequenceReferenceHeaderBackgroundColor white
+title SD UC9 - SelectPart
+
+participant ":PartsReceiveController" as C
+
+[-> C : SelectedPart = value
+activate C
+C -> C : OnPropertyChanged("SelectedPart")
+activate C
+deactivate C
+opt value != null
+    C -> C : Amount = value.Missing.ToString()
+    activate C
+    C -> C : OnPropertyChanged("Amount")
+    activate C
+    deactivate C
+    deactivate C
+end
+deactivate C
+@enduml

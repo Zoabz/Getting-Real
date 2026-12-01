@@ -35,24 +35,34 @@ alt SelectedPart == null
     V <<-- C : Exception
 else amountText is not an integer greater than 0
     V <<-- C : Exception
-else total amount > SelectedPart.Quantity
-    V <<-- C : Exception
 else else
-    create participant ":PartRow" as RW
-    C -->> RW : row = «create»
-    alt no existing row in PartsList
-        C -> PL : Add(row)
-        activate PL
-        deactivate PL
-    else
-        C -> PL : index = IndexOf(existing)
-        activate PL
-        deactivate PL
-        C -> PL : SetItem(index, row)
-        activate PL
-        deactivate PL
+    loop for each PartRow r in PartsList
+        opt r.Name == SelectedPart.Name
+            rnote over C : existing = r
+        end
     end
-    deactivate C
+    opt existing != null
+        rnote over C : amount += existing.Amount
+    end
+    alt amount > SelectedPart.Quantity
+        V <<-- C : Exception
+    else else
+        create participant ":PartRow" as RW
+        C -->> RW : row = «create»
+        alt existing == null
+            C -> PL : Add(row)
+            activate PL
+            deactivate PL
+        else else
+            C -> PL : index = IndexOf(existing)
+            activate PL
+            deactivate PL
+            C -> PL : PartsList[index] = row
+            activate PL
+            deactivate PL
+        end
+        deactivate C
+    end
 end
 deactivate V
 @enduml

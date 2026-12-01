@@ -23,19 +23,28 @@ hide footbox
 skinparam SequenceReferenceHeaderBackgroundColor white
 title SD UC7 - StockOverview
 
+participant ":MainWindow" as M
 participant ":StockOverview" as V
 participant ":StockOverviewController" as C
 participant ":PartRepository" as PR
 participant "Parts : List<StockRow>" as PL
 participant "OrderList : List<StockRow>" as OL
 
-[-> V : StockOverview()
+[-> M : btnLagerOgBestilling_Click()
+activate M
+create V
+M -->> V : PageArea.Content = «create»
 activate V
 create C
 V -->> C : controller = «create»
 activate C
 create PR
 C -->> PR : partRepository = «create»
+activate PR
+PR -> PR : Load()
+activate PR
+deactivate PR
+deactivate PR
 create PL
 C -->> PL : Parts = «create»
 create OL
@@ -47,6 +56,10 @@ loop for each Part p in parts
     create participant ":StockRow" as RW
     C -->> RW : row = «create»
     opt row.Missing > 0
+        rnote over C : index = 0
+        loop index < OrderList.Count and OrderList[index].Missing >= row.Missing
+            rnote over C : index++
+        end
         C -> OL : Insert(index, row)
         activate OL
         deactivate OL
@@ -57,4 +70,5 @@ loop for each Part p in parts
 end
 deactivate C
 deactivate V
+deactivate M
 @enduml

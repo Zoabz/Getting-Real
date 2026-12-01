@@ -25,6 +25,7 @@ title SD UC1 - CreateEmployee
 
 participant ":CreateEmployee" as V
 participant ":CreateEmployeeController" as C
+participant "Employees : ObservableCollection<Employee>" as EL
 participant ":EmployeeRepository" as R
 
 [-> V : btnCreate_Click()
@@ -41,7 +42,7 @@ else else
     deactivate R
     alt found != null
         V <<-- C : Exception
-    else
+    else else
         create participant ":Employee" as E
         C -->> E : employee = «create»(name, initials)
         C -> R : Add(employee)
@@ -50,6 +51,9 @@ else else
         activate R
         deactivate R
         deactivate R
+        C -> EL : Add(employee)
+        activate EL
+        deactivate EL
         V <<-- C : employee
         deactivate C
         V -> V : ShowCount()

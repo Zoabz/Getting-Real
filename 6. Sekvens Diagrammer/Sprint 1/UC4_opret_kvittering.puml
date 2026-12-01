@@ -1,0 +1,60 @@
+@startuml
+' SD in the same style as the RegisterGuest SD (Pr20)
+' Based on Views/CreateReceipt in the Vekto application
+skinparam roundcorner 0
+skinparam style strictuml
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ArrowColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceReferenceBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam ActivationBackgroundColor white
+skinparam shadowing false
+skinparam sequenceParticipant underline
+skinparam defaultFontName Arial
+hide footbox
+skinparam SequenceReferenceHeaderBackgroundColor white
+title SD UC4 - CreateReceipt
+
+participant ":CreateReceipt" as D
+participant ":CreateReceiptController" as C
+participant ":ServiceRepository" as SR
+participant ":CostumerRepository" as KR
+participant ":EmployeeRepository" as ER
+
+[-->> D : «create»
+activate D
+create C
+D -->> C : controller = «create»
+activate C
+create SR
+C -->> SR : servicerepository = «create»
+activate SR
+SR -> SR : InitializeRepository()
+activate SR
+deactivate SR
+deactivate SR
+create KR
+C -->> KR : costumerRepository = «create»
+activate KR
+KR -> KR : Load()
+activate KR
+deactivate KR
+deactivate KR
+create ER
+C -->> ER : employeeRepository = «create»
+activate ER
+ER -> ER : Load()
+activate ER
+deactivate ER
+deactivate ER
+deactivate C
+deactivate D
+@enduml

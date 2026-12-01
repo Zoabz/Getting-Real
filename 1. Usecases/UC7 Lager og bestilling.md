@@ -24,7 +24,7 @@
 - **2a. Der er ingen reservedele på lageret:** Systemet viser en tom tabel og en besked om, at der ikke er oprettet reservedele endnu.
 - **3a. Ingen reservedele skal bestilles:** Systemet viser en besked om, at der ikke er noget at bestille.
 
-## Specielle krav
+## Specielle krav![alt text](image.png)
 
 - Data læses fra tekstfiler.
 - En reservedel skal bestilles, når antal på lager er **på eller under** minimumsantallet.

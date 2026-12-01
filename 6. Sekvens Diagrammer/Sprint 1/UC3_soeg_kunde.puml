@@ -26,6 +26,7 @@ title SD UC3 - SearchCustomer
 participant ":CreateService" as V
 participant ":CreateServiceController" as C
 participant ":CostumerRepository" as KR
+participant "costumer : Costumer" as K
 
 [-> V : tbPhone_TextChanged()
 activate V
@@ -35,5 +36,12 @@ C -> KR : costumer = Get(phoneNumber.Trim())
 activate KR
 deactivate KR
 deactivate C
+alt costumer != null
+    V -> K : lblCustomer.Content = ToString()
+    activate K
+    deactivate K
+else else
+    rnote over V : lblCustomer.Content = "Ingen kunde fundet"
+end
 deactivate V
 @enduml

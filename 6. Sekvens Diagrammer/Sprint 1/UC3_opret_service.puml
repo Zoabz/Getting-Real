@@ -46,7 +46,7 @@ else else
     deactivate C
     alt costumer == null
         V <<-- C : Exception
-    else
+    else else
         C -> SR : serviceId = GetNextId()
         activate SR
         deactivate SR
@@ -62,8 +62,12 @@ else else
         deactivate C
         create D
         V -->> D : receipt = «create»
-        V -> D : ShowService(service.ServiceId)
         ref over D : SD UC4 - CreateReceipt
+        V -> D : ShowService(service.ServiceId)
+        ref over D : SD UC4 - ShowService
+        V -> D : ShowDialog()
+        ref over D : SD UC4 - ShowDialog
+        V <<-- D : true
     end
 end
 deactivate V
