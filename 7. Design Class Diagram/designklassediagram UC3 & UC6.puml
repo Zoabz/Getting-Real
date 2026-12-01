@@ -1,0 +1,309 @@
+@startuml
+' Designklassediagram (DCD) – Vekto, kun UC3 Opret Service og UC6 Reservedele Udtag.
+' UI Layer - Application Layer (use case controllers) - Domain Layer (repositories + domæneklasser).
+' Klasse- og metodenavne er de samme som i koden (fx Costumer og CostumerRepository).
+' Kun attributter og metoder, som UC3 og UC6 bruger, er med. Resten hører til andre use cases.
+
+<style>
+root {
+  LineThickness 1
+}
+</style>
+left to right direction
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 110
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam package {
+  BorderStyle dashed
+  BorderColor black
+  BackgroundColor white
+  FontStyle plain
+  FontSize 14
+}
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+  ArrowColor black
+  FontStyle plain
+  StereotypeFontSize 12
+}
+skinparam note {
+  BackgroundColor white
+  BorderColor black
+}
+hide circle
+hide <<enumeration>> methods
+
+title DCD UC3 & UC6
+
+' =====================================================================
+package "UI Layer" {
+
+  class MainWindow {
+    - PageArea : ContentControl
+    --
+    + MainWindow()
+    - btnOpretService_Click()
+    - btnReservedeleUdtag_Click()
+  }
+
+  ' Kun det, som UC3 kalder. Resten af kvitteringen (og dens controller) hører til UC4.
+  class CreateReceipt {
+    + CreateReceipt()
+    + ShowService(serviceId : int)
+  }
+
+  class CreateService {
+    - controller : CreateServiceController
+    --
+    + CreateService()
+    - tbPhone_TextChanged()
+    - btnCreate_Click()
+  }
+
+  class PartsGrab {
+    - controller : PartsGrabController
+    --
+    + PartsGrab()
+    - btnAdd_Click()
+    - btnRemove_Click()
+    - btnSave_Click()
+  }
+}
+
+' =====================================================================
+package "Application Layer" {
+
+  class CreateServiceController {
+    - costumerRepository : CostumerRepository
+    - serviceRepository : ServiceRepository
+    + «get» ErrorTypes : string[0..*]
+    + «get» PhoneNumbers : string[0..*]
+    --
+    + CreateServiceController()
+    + SearchCustomer(phoneNumber : string) : Costumer
+    + CreateService(phoneNumber : string,
+    <U+2003><U+2003>brand : string, model : string,
+    <U+2003><U+2003>errorType : string, description : string) : Service
+  }
+
+  class PartsGrabController {
+    - partRepository : PartRepository
+    - serviceRepository : ServiceRepository
+    - costumerRepository : CostumerRepository
+    - employeeRepository : EmployeeRepository
+    - withdrawalRepository : WithdrawalRepository
+    + «get» Services : ServiceRow[0..*]
+    + «get» Employees : Employee[0..*]
+    + «get» Parts : Part[0..*]
+    + «get» PartsList : PartRow[0..*]
+    + «get» Withdrawals : Withdrawal[0..*]
+    + SelectedService : ServiceRow
+    + SelectedEmployee : Employee
+    + SelectedPart : Part
+    + «event» PropertyChanged : PropertyChangedEventHandler
+    --
+    + PartsGrabController()
+    - GetCostumerName(phoneNumber : string) : string
+    - LoadWithdrawals()
+    + AddPart(amountText : string)
+    + RemovePart(row : PartRow)
+    + Save() : int
+    # OnPropertyChanged(propertyName : string)
+  }
+}
+
+' =====================================================================
+package "Domain Layer" {
+
+  class CostumerRepository {
+    - fileName : string = "Costumer.csv"
+    - costumers : Costumer[0..*]
+    --
+    + CostumerRepository()
+    - Load()
+    + Get(phoneNumber : string) : Costumer
+    + GetAll() : Costumer[0..*]
+  }
+
+  class ServiceRepository {
+    - fileName : string = "Service.csv"
+    - services : Service[0..*]
+    --
+    + ServiceRepository()
+    - InitializeRepository()
+    - Save()
+    + GetNextId() : int
+    + Add(serviceId : int, dropOffDate : DateTime,
+    <U+2003><U+2003>brand : string, model : string,
+    <U+2003><U+2003>errorType : string, description : string,
+    <U+2003><U+2003>status : ServiceStatus, costumer : string) : Service
+    + GetAll() : Service[0..*]
+  }
+
+  class EmployeeRepository {
+    - fileName : string = "Employee.csv"
+    - employees : Employee[0..*]
+    --
+    + EmployeeRepository()
+    - Load()
+    + GetAll() : Employee[0..*]
+  }
+
+  class PartRepository {
+    - fileName : string = "Parts.csv"
+    - parts : Part[0..*]
+    --
+    + PartRepository()
+    - Load()
+    - Save()
+    + Get(name : string) : Part
+    + TakeOut(name : string, amount : int)
+    + GetAll() : Part[0..*]
+  }
+
+  class WithdrawalRepository {
+    - fileName : string = "Withdrawals.csv"
+    - withdrawals : Withdrawal[0..*]
+    --
+    + WithdrawalRepository()
+    - Load()
+    - Save()
+    + Add(withdrawal : Withdrawal)
+    + GetByService(serviceId : int) : Withdrawal[0..*]
+  }
+
+  class ServiceRow {
+    + Number : int
+    + Customer : string = ""
+    + Bike : string = ""
+    --
+    + «override» ToString() : string
+  }
+
+  class PartRow {
+    + Name : string = ""
+    + Supplier : string = ""
+    + InStock : int
+    + Amount : int
+  }
+
+  class Costumer {
+    + Name : string
+    + PhoneNumber : string
+    --
+    + Costumer(name : string, phoneNumber : string)
+    + «override» ToString() : string
+  }
+
+  class Service {
+    + ServiceId : int
+    + DropOffDate : DateTime
+    + Brand : string
+    + Model : string
+    + ErrorType : string
+    + Description : string
+    + Status : ServiceStatus
+    + Customer : string
+    --
+    + Service(serviceId : int, dropOffDate : DateTime,
+    <U+2003><U+2003>brand : string, model : string,
+    <U+2003><U+2003>errorType : string, description : string,
+    <U+2003><U+2003>customer : string)
+  }
+
+  enum ServiceStatus <<enumeration>> {
+    Open
+    Closed
+  }
+
+  class Employee {
+    + Name : string
+    + Initials : string
+    --
+    + Employee(name : string, initials : string)
+    + «override» ToString() : string
+  }
+
+  class Part {
+    + Name : string
+    + Supplier : string
+    + Quantity : int
+    + MinQuantity : int
+    --
+    + Part(name : string, supplier : string,
+    <U+2003><U+2003>quantity : int, minQuantity : int)
+    + «override» ToString() : string
+  }
+
+  class Withdrawal {
+    + Date : DateTime
+    + ServiceId : int
+    + PartName : string
+    + Amount : int
+    + Employee : string
+    --
+    + Withdrawal(date : DateTime, serviceId : int,
+    <U+2003><U+2003>partName : string, amount : int,
+    <U+2003><U+2003>employee : string)
+  }
+
+  note as Keys
+    Relationerne er gemt som nøgler:
+    Service.Customer = Costumer.PhoneNumber
+    Withdrawal.ServiceId = Service.ServiceId
+    Withdrawal.Employee = Employee.Initials
+    Withdrawal.PartName = Part.Name
+  end note
+}
+
+' Layout: "-" = samme kolonne, "--" = næste kolonne. Ingen pilespidser, kun streger.
+
+' ---------- UI Layer ----------
+MainWindow -- CreateService
+MainWindow -- PartsGrab
+CreateReceipt - CreateService
+
+' ---------- UI Layer - controller ----------
+CreateService -- CreateServiceController
+PartsGrab -- PartsGrabController
+
+' ---------- Controller - repository / række-klasse ----------
+CreateServiceController -- CostumerRepository
+CreateServiceController -- ServiceRepository
+PartsGrabController -- CostumerRepository
+PartsGrabController -- ServiceRepository
+PartsGrabController -- EmployeeRepository
+PartsGrabController -- PartRepository
+PartsGrabController -- WithdrawalRepository
+PartsGrabController -- "0..*" ServiceRow
+PartsGrabController -- "0..*" PartRow
+
+' ---------- Repository - domæneklasse ----------
+CostumerRepository -- "0..*" Costumer
+ServiceRepository -- "0..*" Service
+EmployeeRepository -- "0..*" Employee
+PartRepository -- "0..*" Part
+WithdrawalRepository --- "0..*" Withdrawal
+
+' ---------- Domænerelationer (gemt som nøgler, se noten) ----------
+Costumer "1" - "0..*" Service
+Service .. ServiceStatus
+Service "1" -- "0..*" Withdrawal
+Employee "1" -- "0..*" Withdrawal
+Part "1" -- "0..*" Withdrawal
+
+' ---------- Skjulte streger (kun placering) ----------
+ServiceRepository -[hidden]right- CostumerRepository
+Costumer -[hidden]right- Employee
+' Noten har to skjulte streger. Med kun én tegner PlantUML en pil fra noten til klassen.
+PartRow -[hidden]- Keys
+WithdrawalRepository -[hidden]- Keys
+@enduml
