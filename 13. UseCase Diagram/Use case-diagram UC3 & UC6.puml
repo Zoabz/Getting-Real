@@ -1,0 +1,35 @@
+@startuml
+<style>
+root {
+  LineThickness 1
+}
+</style>
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam ArrowColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam usecaseBackgroundColor white
+skinparam usecaseBorderColor black
+skinparam actorBackgroundColor white
+skinparam actorBorderColor black
+skinparam rectangleBackgroundColor white
+skinparam rectangleBorderColor black
+skinparam ranksep 100
+left to right direction
+
+actor "Mekaniker" as Mekaniker
+actor "Peter" as Peter
+rectangle "Vekto Flow UC3 & UC6" {
+  usecase "Opret Service" as OpretService
+  usecase "Reservedel Udtag" as ReservedelUdtag
+}
+
+Mekaniker -- OpretService
+Mekaniker -- ReservedelUdtag
+ReservedelUdtag -- Peter
+OpretService -- Peter
+' diagram-builder: {"type":"usecase","n":{"Mekaniker":[-150,30],"Peter":[250,30],"VektoFlowUC3UC6":[-40,-60,239,226],"OpretService":[-10,0],"ReservedelUdtag":[-10,80]},"v":{}}
+@enduml

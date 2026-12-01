@@ -1,0 +1,125 @@
+@startuml
+' Pakkediagram (PD) – Vekto WPF Application, logisk arkitektur – kun UC3 og UC6
+' Samme format som undervisningens eksempel (Pr23 «Opbygning af pakkediagram»):
+'  - Tre pakker side om side: UI, Application, Domain.
+'  - Underpakker pr. use case i Application og pr. domæneområde i Domain.
+'  - Kun klassenavne. Stiplede, lige pile med «uses» fra den, der bruger, mod den, der bliver brugt.
+'  - Umærkede pile mellem pakkerne viser afhængigheden mellem lagene.
+' Lagene svarer til MVVM (Pr27/Pr29) og namespaces i koden:
+'  UI = View (Vekto.Views), Application = ViewModel (Vekto.ViewModels), Domain = Model (Vekto.Models).
+'  Repositories ligger i Vekto.Models i koden (som PersonRepository i Pr27) og står derfor i Domain.
+' Ingen database/CSV som nederste lag (Larman kap. 13).
+' Kun de klasser, som UC3 og UC6 bruger. CreateReceipt hører til UC4 og er ikke med.
+
+' Pilene fra Application til Domain har flere prikker (....>). Det giver kun mere plads, så pilene kan ses.
+
+left to right direction
+skinparam linetype polyline
+skinparam packageStyle folder
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam ranksep 70
+skinparam nodesep 14
+skinparam package {
+  BorderColor black
+  BackgroundColor white
+  FontStyle plain
+  FontSize 12
+}
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+  ArrowColor black
+}
+skinparam ArrowColor black
+hide circle
+hide members
+hide stereotype
+
+' =====================================================================
+package "UI" as UI {
+  class MainWindow
+  class CreateService
+  class PartsGrab
+}
+
+' =====================================================================
+package "Application" as Application {
+  package "UC3 Opret service" as UC3 {
+    class CreateServiceController
+  }
+  package "UC6 Reservedele udtag" as UC6 {
+    class PartsGrabController
+  }
+  class MainViewModel
+}
+
+' =====================================================================
+package "Domain" as Domain {
+  package "Costumer-related" as CosRel {
+    class CostumerRepository
+    class Costumer
+  }
+  package "Service-related" as SerRel {
+    class ServiceRepository
+    class Service
+    enum ServiceStatus
+    class ServiceRow
+  }
+  package "Employee-related" as EmpRel {
+    class EmployeeRepository
+    class Employee
+  }
+  package "Part-related" as ParRel {
+    class PartRepository
+    class Part
+    class WithdrawalRepository
+    class Withdrawal
+    class PartRow
+  }
+}
+
+' ---------- Skjulte hjælpelinjer: holder rækkerne på linje ----------
+CreateService -[hidden]right- PartsGrab
+CreateServiceController -[hidden]right- PartsGrabController
+PartsGrabController -[hidden]right- MainViewModel
+CostumerRepository -[hidden]right- ServiceRepository
+ServiceRepository -[hidden]right- ServiceRow
+ServiceRow -[hidden]right- EmployeeRepository
+EmployeeRepository -[hidden]right- PartRepository
+PartRepository -[hidden]right- WithdrawalRepository
+WithdrawalRepository -[hidden]right- PartRow
+
+' ---------- Afhængigheder mellem lagene ----------
+UI ..> Application
+Application ....> Domain
+
+' ---------- UI ----------
+MainWindow ..> CreateService : <<uses>>
+MainWindow ..> PartsGrab : <<uses>>
+
+' ---------- UI -> Application ----------
+CreateService ..> CreateServiceController : <<uses>>
+PartsGrab ..> PartsGrabController : <<uses>>
+
+' ---------- Application -> Domain ----------
+CreateServiceController ....> CostumerRepository : <<uses>>
+CreateServiceController ....> ServiceRepository : <<uses>>
+PartsGrabController ....> CostumerRepository : <<uses>>
+PartsGrabController ....> ServiceRepository : <<uses>>
+PartsGrabController ....> ServiceRow : <<uses>>
+PartsGrabController ....> EmployeeRepository : <<uses>>
+PartsGrabController ....> PartRepository : <<uses>>
+PartsGrabController ....> WithdrawalRepository : <<uses>>
+PartsGrabController ....> PartRow : <<uses>>
+
+' ---------- Domain ----------
+CostumerRepository ..> Costumer : <<uses>>
+ServiceRepository ..> Service : <<uses>>
+Service ..> ServiceStatus : <<uses>>
+EmployeeRepository ..> Employee : <<uses>>
+PartRepository ..> Part : <<uses>>
+WithdrawalRepository ..> Withdrawal : <<uses>>
+@enduml
