@@ -1,42 +1,60 @@
 @startuml
+' SD in the same style as the RegisterGuest SD (Pr20)
+' Based on Views/StockOverview in the Vekto application
+skinparam roundcorner 0
+skinparam style strictuml
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ArrowColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceReferenceBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam ActivationBackgroundColor white
+skinparam shadowing false
+skinparam sequenceParticipant underline
+skinparam defaultFontName Arial
 hide footbox
-title <U>SD UC7 - Inventory And Ordering Of Spare Parts</U>
+skinparam SequenceReferenceHeaderBackgroundColor white
+title SD UC7 - StockOverview
 
-participant ":InventoryView" as View #White
-participant ":InventoryController" as Controller #White
-participant ":InventoryRepository" as Repository #White
+participant ":StockOverview" as V
+participant ":StockOverviewController" as C
+participant ":PartRepository" as PR
+participant "Parts : List<StockRow>" as PL
+participant "OrderList : List<StockRow>" as OL
 
-[-> View : openInventoryView()
-activate View
-
-View -> Controller : getInventoryOverview()
-activate Controller
-
-Controller -> Repository : getAllParts()
-activate Repository
-Repository --> Controller : parts
-deactivate Repository
-
-alt no spare parts found
-    Controller --> View : showMessage("No spare parts found")
-
-else else
-    Controller --> View : showInventoryTable(parts)
-
-    Controller -> Repository : getPartsBelowMinimum()
-    activate Repository
-    Repository --> Controller : partsToOrder
-    deactivate Repository
-
-    alt no parts need ordering
-        Controller --> View : showMessage("Nothing to order")
-
-    else else
-        Controller --> View : showSortedOrderList(partsToOrder)
+[-> V : StockOverview()
+activate V
+create C
+V -->> C : controller = «create»
+activate C
+create PR
+C -->> PR : partRepository = «create»
+create PL
+C -->> PL : Parts = «create»
+create OL
+C -->> OL : OrderList = «create»
+C -> PR : parts = GetAll()
+activate PR
+deactivate PR
+loop for each Part p in parts
+    create participant ":StockRow" as RW
+    C -->> RW : row = «create»
+    opt row.Missing > 0
+        C -> OL : Insert(index, row)
+        activate OL
+        deactivate OL
     end
+    C -> PL : Add(row)
+    activate PL
+    deactivate PL
 end
-
-deactivate Controller
-deactivate View
-
+deactivate C
+deactivate V
 @enduml

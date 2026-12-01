@@ -3,7 +3,7 @@
 | Felt | Hvad skriver vi |
 |---|---|
 | Nummer | CO4 |
-| Operation | visServiceKvittering(serviceId: int) |
+| Operation | visServiceKvittering(servicenummer: int) |
 | Krydsreferencer | UC4 Service Kvittering |
-| Forudsætninger | Der findes en Reparationsordre med ordrenummer = serviceId, som lige er oprettet (UC3). |
+| Forudsætninger | Programmet er startet. Der findes en Service med servicenummer. |
 | Slutbetingelser | Ingen. Operationen er en forespørgsel og ændrer ikke domænemodellens tilstand. |

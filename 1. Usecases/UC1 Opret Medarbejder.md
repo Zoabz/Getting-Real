@@ -7,8 +7,8 @@
 | **Virkefelt** | Vekto værkstedssystem (WPF-prototype) |
 | **Niveau** | Brugermål |
 | **Primær aktør** | Ejer (Peter) eller medarbejder |
-| **Mål** | At få en ny medarbejder oprettet med navn og initialer, så medarbejderen kan vælges på reparationsordrer og reservedelsforbrug. |
-| **Interessenter** | **Peter:** Vil kunne se, hvem der har oprettet ordrer og brugt reservedele. **Mekanikerne:** Vil have deres navn og initialer i systemet, så medarbejder og dato sættes automatisk og ikke skal skrives hver gang. |
+| **Mål** | At få en ny medarbejder oprettet med navn og initialer, så medarbejderen kan vælges på services og reservedelsforbrug. |
+| **Interessenter** | **Peter:** Vil kunne se, hvem der har oprettet services og brugt reservedele. **Mekanikerne:** Vil have deres navn og initialer i systemet, så medarbejder og dato sættes automatisk og ikke skal skrives hver gang. |
 | **Før-tilstand** | Programmet er startet. |
 | **Efter-tilstand** | Medarbejderen er gemt med navn og initialer og kan vælges i de øvrige funktioner (UC5 og UC6). |
 
@@ -30,7 +30,7 @@
 ## Specielle krav
 
 - Data gemmes i tekstfiler.
-- Initialerne vises på ordrer og skal derfor være unikke. \[Antagelse\]
+- Initialerne vises på services og skal derfor være unikke. \[Antagelse\]
 
 ## Skærmbillede (fane: Opret Medarbejder)
 

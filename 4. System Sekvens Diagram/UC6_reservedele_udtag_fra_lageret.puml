@@ -22,14 +22,14 @@ skinparam participant {
 actor ":Mekaniker"
 participant ":System" as System
 
-":Mekaniker" -> System : vælgService(serviceId)
+":Mekaniker" -> System : vælgService(servicenummer)
 
 System --> ":Mekaniker" : allerede registrerede reservedele
 
 loop flere reservedele skal tilføjes
   ":Mekaniker" -> System : tilføjReservedel(reservedel, antal)
   
-  alt reservedel eller antal mangler, eller ikke nok på lager
+  alt reservedel mangler, antal er ikke et positivt helt tal, eller ikke nok på lager
     System --> ":Mekaniker" : fejlbesked
   else else
     System --> ":Mekaniker" : reservedele på listen
@@ -42,9 +42,9 @@ loop en linje skal fjernes
   System --> ":Mekaniker" : reservedele på listen
   
 end
-":Mekaniker" -> System : gemUdtag(serviceId, medarbejder)
+":Mekaniker" -> System : registrerReservedeludtag(servicenummer,\nmedarbejderInitialer, udtagsliste)
 
-alt service, medarbejder eller reservedele mangler
+alt service, medarbejder eller reservedele mangler, eller ikke nok på lager
   System --> ":Mekaniker" : fejlbesked
 else else
   System --> ":Mekaniker" : registrerede reservedele, reservedele der skal bestilles

@@ -24,18 +24,18 @@ participant ":System" as System
 
 ":Mekaniker" -> System : visServiceOversigt()
 
-System --> ":Mekaniker" : serviceliste: serviceId, kundenavn, mærke - model, status
+System --> ":Mekaniker" : serviceliste: servicenummer, kundenavn, mærke - model, status
 
-":Mekaniker" -> System : vælgService(serviceId)
+":Mekaniker" -> System : vælgService(servicenummer)
 
-System --> ":Mekaniker" : kundenavn, kundeTlf, mærke - model, fejltype, beskrivelse,\nregistrerede reservedele
+System --> ":Mekaniker" : kundenavn, kundeTlf, mærke - model, fejltype, beskrivelse
 
-":Mekaniker" -> System : registrerArbejde(serviceId, medarbejder, beskrivelse)
+":Mekaniker" -> System : registrerUdførtArbejde(servicenummer,\nmedarbejderInitialer, beskrivelse)
 
-alt service, medarbejder eller beskrivelse mangler
+alt service, medarbejder eller beskrivelse mangler, eller servicen er lukket
   System --> ":Mekaniker" : fejlbesked
 else else
-  System --> ":Mekaniker" : Status = "Lukket", lukketidspunkt
+  System --> ":Mekaniker" : Status = "Lukket", serviceliste
 end
 
 @enduml

@@ -22,12 +22,12 @@ skinparam participant {
 actor ":Mekaniker"
 participant ":System" as System
 
-":Mekaniker" -> System : visServiceKvittering(serviceId)
+":Mekaniker" -> System : visServiceKvittering(servicenummer)
 
 alt servicen findes ikke
   System --> ":Mekaniker" : fejlbesked
 else servicen findes
-  System --> ":Mekaniker" : serviceId, oprettet, status, kundenavn, kundeTlf,\nmærke - model, fejltype, beskrivelse
+  System --> ":Mekaniker" : servicenummer, oprettet, status, kundenavn, kundeTlf,\nmærke - model, fejltype, beskrivelse
 end
 
 @enduml

@@ -1,6 +1,7 @@
 @startuml
-' SD i samme stil som undervisningens SD for RegisterGuest (Pr20)
-' Opdateret ud fra dialogen Service kvittering i WPF-programmet (Views/CreateReceipt)
+' SD in the same style as the RegisterGuest SD (Pr20)
+' Based on Views/CreateReceipt in the Vekto application
+skinparam roundcorner 0
 skinparam style strictuml
 skinparam ParticipantBackgroundColor white
 skinparam ParticipantBorderColor black
@@ -19,76 +20,46 @@ skinparam shadowing false
 skinparam sequenceParticipant underline
 skinparam defaultFontName Arial
 hide footbox
-title SD UC4 - Service kvittering (CreateReceipt)
+skinparam SequenceReferenceHeaderBackgroundColor white
+title SD UC4 - CreateReceipt
 
-participant ":CreateService" as V
 participant ":CreateReceipt" as D
 participant ":CreateReceiptController" as C
 participant ":ServiceRepository" as SR
 participant ":CostumerRepository" as KR
 participant ":EmployeeRepository" as ER
 
-== Vis servicen ==
-activate V
-note left of V : kaldes, når servicen\ner oprettet (SD UC3)
-
-V -> D : ShowService(serviceId)
+[-> D : ShowService(serviceId)
 activate D
-
 D -> C : service = GetService(serviceId)
 activate C
 C -> SR : service = Get(serviceId)
 activate SR
 deactivate SR
-D <-- C : service
 deactivate C
-
-alt service == null
-    note right of D : tbServiceId = "Service nr. ... blev ikke fundet"
-
-else service != null
-    note right of D
-      viser ServiceId, DropOffDate, Status (Åben/Lukket),
-      Customer (tlf. nr.), Brand - Model, ErrorType og Description
-    end note
-
+opt service != null
     D -> C : costumer = GetCostumer(service.Customer)
     activate C
     C -> KR : costumer = Get(phoneNumber)
     activate KR
     deactivate KR
-    D <-- C : costumer
     deactivate C
-
-    opt costumer != null
-        note right of D : lblCustomerName = costumer.Name
-    end
-
     opt service.Status == Closed
         D -> C : employee = GetEmployee(service.Employee)
         activate C
         C -> ER : employee = Get(initials)
         activate ER
         deactivate ER
-        D <-- C : employee
         deactivate C
-
-        note right of D
-          tbCompletedWork = service.CompletedWork
-          tbCompletedBy = "Udført af " + employee.ToString() + " · " + service.ClosedDate
-          (findes medarbejderen ikke, vises initialerne)
-        end note
     end
 end
 deactivate D
 
-== Vis dialogen ==
-V -> D : ShowDialog()
+[-> D : ShowDialog()
 activate D
 [-> D : btnClose_Click()
-D -> D : DialogResult = true
-V <-- D : true
+activate D
 deactivate D
-deactivate V
-
+[<<-- D : true
+deactivate D
 @enduml

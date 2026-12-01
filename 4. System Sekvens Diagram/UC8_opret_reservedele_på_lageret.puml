@@ -22,12 +22,12 @@ skinparam participant {
 actor ":Mekaniker"
 participant ":System" as System
 
-":Mekaniker" -> System : opretReservedel(navn, leverandør, minimumAntal)
+":Mekaniker" -> System : opretReservedel(navn, leverandør, minimumsantal)
 
-alt oplysninger mangler, eller navnet findes allerede
+alt oplysninger mangler, minimumsantal er ugyldigt, eller navnet findes allerede
   System --> ":Mekaniker" : fejlbesked
 else else
-  System --> ":Mekaniker" : reservedelId, antal på lager = 0
+  System --> ":Mekaniker" : navn, antal på lager = 0
 end
 
 @enduml

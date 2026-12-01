@@ -7,10 +7,10 @@
 | **Virkefelt** | Vekto værkstedssystem (WPF-prototype) |
 | **Niveau** | Brugermål |
 | **Primær aktør** | Medarbejder (mekaniker eller ejer) |
-| **Mål** | At få en ny kunde oprettet med navn og telefonnummer, så kunden kan findes igen og knyttes til en reparationsordre (UC3). |
-| **Interessenter** | **Mekanikerne:** Vil kunne oprette en kunde hurtigt, mens kunden står i værkstedet, og siden finde kunden igen på telefonnummer. **Kunderne:** Vil have deres navn og telefonnummer registreret korrekt, så reparationen bliver knyttet til den rigtige person. |
+| **Mål** | At få en ny kunde oprettet med navn og telefonnummer, så kunden kan findes igen og knyttes til en service (UC3). |
+| **Interessenter** | **Mekanikerne:** Vil kunne oprette en kunde hurtigt, mens kunden står i værkstedet, og siden finde kunden igen på telefonnummer. **Kunderne:** Vil have deres navn og telefonnummer registreret korrekt, så servicen bliver knyttet til den rigtige person. |
 | **Før-tilstand** | Programmet er startet. |
-| **Efter-tilstand** | Kunden er gemt med navn og telefonnummer og kan vælges, når en reparationsordre oprettes (UC3). |
+| **Efter-tilstand** | Kunden er gemt med navn og telefonnummer og kan vælges, når en service oprettes (UC3). |
 
 ## Hovedscenarie
 

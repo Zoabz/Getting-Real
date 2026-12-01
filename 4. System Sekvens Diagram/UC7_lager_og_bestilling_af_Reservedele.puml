@@ -22,7 +22,7 @@ skinparam participant {
 actor ":Mekaniker"
 participant ":System" as System
 
-":Mekaniker" -> System : visLager()
+":Mekaniker" -> System : visLagerOgBestilling()
 
 System --> ":Mekaniker" : lageroversigt: navn, antal på lager, minimum, status,\nbestillingsliste: navn, leverandør, antal på lager, minimum, mangler
 

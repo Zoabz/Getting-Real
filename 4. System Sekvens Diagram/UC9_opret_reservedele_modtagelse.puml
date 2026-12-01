@@ -22,13 +22,13 @@ skinparam participant {
 actor ":Mekaniker"
 participant ":System" as System
 
-":Mekaniker" -> System : vælgReservedel(reservedel)
+":Mekaniker" -> System : vælgReservedel(reservedelNavn)
 
 System --> ":Mekaniker" : leverandør, antal på lager, minimum, mangler
 
-":Mekaniker" -> System : modtagReservedel(reservedel, antal, dato)
+":Mekaniker" -> System : registrerModtagelse(reservedelNavn, antalModtaget, modtagelsesdato)
 
-alt oplysninger mangler, eller ugyldig dato
+alt oplysninger mangler, eller antal eller dato er ugyldig
   System --> ":Mekaniker" : fejlbesked
 else else
   System --> ":Mekaniker" : antal på lager, Status = "OK" eller "Skal bestilles"

@@ -1,0 +1,39 @@
+@startuml
+' SD in the same style as the RegisterGuest SD (Pr20)
+' Based on Views/PartsGrab in the Vekto application
+skinparam roundcorner 0
+skinparam style strictuml
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ArrowColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceReferenceBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam ActivationBackgroundColor white
+skinparam shadowing false
+skinparam sequenceParticipant underline
+skinparam defaultFontName Arial
+hide footbox
+skinparam SequenceReferenceHeaderBackgroundColor white
+title SD UC6 - RemovePart
+
+participant ":PartsGrab" as V
+participant ":PartsGrabController" as C
+participant "PartsList : ObservableCollection<PartRow>" as PL
+
+[-> V : btnRemove_Click()
+activate V
+V -> C : RemovePart(row)
+activate C
+C -> PL : Remove(row)
+activate PL
+deactivate PL
+deactivate C
+deactivate V
+@enduml

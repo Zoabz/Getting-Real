@@ -1,57 +1,82 @@
 @startuml
+' SD in the same style as the RegisterGuest SD (Pr20)
+' Based on Views/PartsReceive in the Vekto application
+skinparam roundcorner 0
+skinparam style strictuml
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ArrowColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceReferenceBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam ActivationBackgroundColor white
+skinparam shadowing false
+skinparam sequenceParticipant underline
+skinparam defaultFontName Arial
 hide footbox
-title <U>SD UC9 - Receive Spare Parts
+skinparam SequenceReferenceHeaderBackgroundColor white
+title SD UC9 - Receive
 
-participant ":SparePartReceiptView" as View #White
-participant ":SparePartReceiptController" as Controller #White
-participant ":InventoryRepository" as Repository #White
+participant ":PartsReceive" as V
+participant ":PartsReceiveController" as C
+participant ":PartRepository" as PR
+participant ":DeliveryRepository" as DR
 
-[-> View : openSparePartReceiptView()
-activate View
-
-View -> Controller : getPartsToOrder()
-activate Controller
-
-Controller -> Repository : getPartsBelowMinimum()
-activate Repository
-Repository --> Controller : partsToOrder
-deactivate Repository
-
-alt no parts to receive
-    Controller --> View : showMessage("No parts to receive")
-
-else parts to order
-    Controller --> View : showPartsList(partsToOrder)
-end
-
-deactivate Controller
-
-View -> Controller : receiveSparePart(partId, quantity, date)
-activate Controller
-
-alt quantity invalid
-    Controller --> View : showError("Invalid quantity")
-
-else date missing or in future
-    Controller --> View : showError("Invalid date")
-
+[-> V : btnReceive_Click()
+activate V
+V -> C : Receive(tbAmount.Text, dpDate.SelectedDate)
+activate C
+alt SelectedPart == null
+    V <<-- C : Exception
+else amountText is not an integer greater than 0
+    V <<-- C : Exception
+else date == null
+    V <<-- C : Exception
+else date.Value.Date > DateTime.Today
+    V <<-- C : Exception
 else else
-    Controller -> Repository : addReceivedStock(partId, quantity, date)
-    activate Repository
-
-    alt save failed
-        Repository --> Controller : failure
-        Controller --> View : showError("Could not save receipt")
-
-    else else
-        Repository --> Controller : success
-        Controller --> View : showConfirmation("Spare parts received")
+    C -> PR : Receive(SelectedPart.Name, received)
+    activate PR
+    PR -> PR : part = Get(name)
+    activate PR
+    deactivate PR
+    alt part == null
+        C <<-- PR : Exception
+        V <<-- C : Exception
+    else
+        PR -> PR : Save()
+        activate PR
+        deactivate PR
+        deactivate PR
+        create participant ":Delivery" as DL
+        C -->> DL : delivery = «create»(date.Value.Date, SelectedPart.Name,\nSelectedPart.Supplier, received)
+        C -> DR : Add(delivery)
+        activate DR
+        DR -> DR : Save()
+        activate DR
+        deactivate DR
+        deactivate DR
+        C -> C : LoadOrderList()
+        activate C
+        C -> PR : parts = GetAll()
+        activate PR
+        deactivate PR
+        loop for each Part p in parts
+            opt p.Quantity < p.MinQuantity
+                create participant ":StockRow" as RW
+                C -->> RW : OrderList[i] = «create»
+            end
+        end
+        deactivate C
+        V <<-- C : delivery
+        deactivate C
     end
-
-    deactivate Repository
 end
-
-deactivate Controller
-deactivate View
-
+deactivate V
 @enduml

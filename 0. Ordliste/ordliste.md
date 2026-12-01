@@ -2,7 +2,7 @@
 
 Ordlisten samler de begreber, vi bruger i projektet, så vi og Vekto bruger de samme ord om de samme ting. Den vedligeholdes løbende og er udgangspunktet for navne i domænemodellen, brugergrænsefladen og koden.
 
-> **Vigtigt – synonymer:** Samme begreb har fået flere navne i vores arbejde. **Reparation**, **reparationsordre** og **service** betyder det samme. Domænemodellen bruger *Reparation*, brugergrænsefladen bruger *Service*. Tilsvarende er **reparationsnummer**, **ordrenummer** og **service-id** det samme nummer.
+> **Vigtigt – synonymer:** Vi bruger **service** og **servicenummer**. **Reparation** og **reparationsordre** er ældre ord for det samme som service, og **reparationsnummer**, **ordrenummer** og **service-id** er ældre ord for servicenummer.
 
 ## Virksomhed og aktører
 
@@ -11,29 +11,29 @@ Ordlisten samler de begreber, vi bruger i projektet, så vi og Vekto bruger de s
 | **Vekto Cykelværksted ApS** | Cykelværksted i Kolding (Industrivej 12, 6000 Kolding, CVR 43215678), der reparerer og vedligeholder cykler. Fem medarbejdere plus ejeren. Åbent mandag–fredag kl. 8–17 og lørdag kl. 10–14. |
 | **Product Owner (PO)** | Peter Obling. Den person hos virksomheden, der repræsenterer kundens behov og prioriterer vores Product Backlog. |
 | **Ejer** | Peter Obling. Uddannet cykelmekaniker, kender varer og leverandører, bestiller reservedele og beslutter budget. Ressourcepersonale i interessentanalysen. |
-| **Medarbejder** | En person ansat hos Vekto, som er oprettet i systemet med navn og initialer, så vedkommende kan vælges på reparationer og udtag (UC1). Bruges som overbegreb for mekanikere og andre ansatte. |
+| **Medarbejder** | En person ansat hos Vekto, som er oprettet i systemet med navn og initialer, så vedkommende kan vælges på services og udtag (UC1). Bruges som overbegreb for mekanikere og andre ansatte. |
 | **Mekaniker** | En medarbejder, der reparerer cykler og tager reservedele fra lageret (fx Annette, Mikkel og Jonas). Primær aktør i UC5 og UC6. |
 | **Kasper** | Medarbejder, der modtager varer fra leverandøren og lægger dem på lager. Primær aktør i UC9. |
-| **Initialer** | Kort form af en medarbejders navn (fx JP for John Pedersen). Vises på ordrer og skal være unikke (UC1). |
+| **Initialer** | Kort form af en medarbejders navn (fx JP for John Pedersen). Vises på services og skal være unikke (UC1). |
 | **Kunde** | Person, der afleverer en cykel til reparation. Registreres med navn og telefonnummer (UC2). Bruger ikke selv systemet. |
 | **Leverandør** | Virksomhed, som Vekto køber reservedele hos. Fx Nordic Bike Parts A/S i Vejle. Har navn og adresse. |
 | **Nordic Bike Parts A/S** | Vektos leverandør af reservedele, beliggende i Vejle. Leveringstid er ca. en uge fra bestilling. |
 
-## Reparation og service
+## Service
 
 | Begreb | Forklaring |
 | :---- | :---- |
-| **Reparation / reparationsordre / service** | Registreringen af én indleveret cykel og det arbejde, der skal udføres på den, fra indlevering til afhentning. Oprettes i UC3 og får ordrenummer og status *Åben*. |
-| **Reparationsnummer / ordrenummer / service-id** | Unikt nummer, som systemet tildeler en reparation, når den oprettes. Bruges til at knytte udtag og udført arbejde til den rette reparation. |
+| **Service** | Registreringen af én indleveret cykel og det arbejde, der skal udføres på den, fra indlevering til afhentning. Oprettes i UC3 og får servicenummer og status *Åben*. |
+| **Servicenummer** | Unikt nummer, som systemet tildeler en service, når den oprettes. Bruges til at knytte udtag og udført arbejde til den rette service. |
 | **Indleveringsdato** | Datoen, hvor cyklen blev afleveret. Sættes automatisk til dags dato ved oprettelse (UC3). |
-| **Aftalt afhentningsdato** | Den dato, hvor kunden har fået at vide, at cyklen er færdig. Attribut på Reparation i domænemodellen. |
+| **Aftalt afhentningsdato** | Den dato, hvor kunden har fået at vide, at cyklen er færdig. Attribut på Service i domænemodellen. |
 | **Cykelbeskrivelse (mærke og model)** | Beskrivelse af den indleverede cykel, fx *Hyundai i30*. I brugergrænsefladen indtastes mærke og model hver for sig. |
-| **Fejltype** | Kategori af fejl, der vælges i en dropdown, når en reparation oprettes (UC3). |
+| **Fejltype** | Kategori af fejl, der vælges i en dropdown, når en service oprettes (UC3). |
 | **Fejlbeskrivelse** | Fritekst om, hvad der er galt med cyklen (UC3). |
-| **Status** | Reparationens aktuelle tilstand. Starter som *Åben* (UC3) og bliver *Lukket*, når udført arbejde er gemt (UC5). For en bestilling beskriver status, hvor langt den er. |
-| **Åben / Lukket** | De to statusværdier for en reparation i prototypen. |
-| **Servicekvittering** | Dialogboks, der vises med reparationens oplysninger, når en reparation er oprettet (UC3, UC4). |
-| **Udført arbejde** | Beskrivelse af det arbejde, en mekaniker har udført på en reparation (UC5). Når det gemmes, lukkes reparationen. |
+| **Status** | Servicens aktuelle tilstand. Starter som *Åben* (UC3) og bliver *Lukket*, når udført arbejde er gemt (UC5). For en bestilling beskriver status, hvor langt den er. |
+| **Åben / Lukket** | De to statusværdier for en service i prototypen. |
+| **Servicekvittering** | Dialogboks, der vises med servicens oplysninger, når en service er oprettet (UC3, UC4). |
+| **Udført arbejde** | Beskrivelse af det arbejde, en mekaniker har udført på en service (UC5). Når det gemmes, lukkes servicen. |
 
 ## Reservedele og lager
 
@@ -49,7 +49,7 @@ Ordlisten samler de begreber, vi bruger i projektet, så vi og Vekto bruger de s
 | **Minimumsbeholdning / minimumsantal** | Det antal på lager, hvor en reservedel skal bestilles. Er beholdningen på eller under minimum, kommer reservedelen på bestillingslisten. Sættes af Peter. |
 | **Lageroversigt** | Tabel over alle reservedele med navn, antal på lager, minimum og status for, om de skal bestilles (UC7). |
 | **Bestillingsliste** | Sorteret liste under lageroversigten over de reservedele, der skal bestilles, fordi beholdningen er på eller under minimum (UC7). Systemet bestiller ikke selv hos leverandøren; listen er grundlag for en bestilling. |
-| **Udtag** | Registrering af, at en mekaniker har taget et antal af en reservedel fra lageret til en bestemt reparation (UC6). Har dato og antal taget. |
+| **Udtag** | Registrering af, at en mekaniker har taget et antal af en reservedel fra lageret til en bestemt service (UC6). Har dato og antal taget. |
 | **Antal taget** | Antal af en reservedel i ét udtag. |
 | **Udtagsliste** | Midlertidig liste i skærmbilledet, hvor mekanikeren tilføjer reservedele og antal, før alt gemmes samlet (UC6). |
 | **Bestilling** | Indkøb af reservedele hos en leverandør med købsordrenummer, dato, ønsket leveringsdato, bemærkning og status. |

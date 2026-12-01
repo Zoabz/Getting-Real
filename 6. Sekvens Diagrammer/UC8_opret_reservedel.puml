@@ -1,46 +1,60 @@
 @startuml
+' SD in the same style as the RegisterGuest SD (Pr20)
+' Based on Views/CreatePart in the Vekto application
+skinparam roundcorner 0
+skinparam style strictuml
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ArrowColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceReferenceBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam ActivationBackgroundColor white
+skinparam shadowing false
+skinparam sequenceParticipant underline
+skinparam defaultFontName Arial
 hide footbox
-title <U>SD UC8 - Create Spare Part In Inventory</U>
+skinparam SequenceReferenceHeaderBackgroundColor white
+title SD UC8 - CreatePart
 
-participant ":SparePartView" as View #White
-participant ":SparePartController" as Controller #White
-participant ":InventoryRepository" as Repository #White
+participant ":CreatePart" as V
+participant ":CreatePartController" as C
+participant ":PartRepository" as R
 
-[-> View : openSparePartView()
-activate View
-
-View -> Controller : createSparePart(name, supplier, minimumQuantity)
-activate Controller
-
-alt name missing
-    Controller --> View : showError("Name is required")
-
-else supplier missing
-    Controller --> View : showError("Supplier is required")
-
-else minimum quantity invalid
-    Controller --> View : showError("Invalid minimum quantity")
-
+[-> V : btnCreate_Click()
+activate V
+V -> C : CreatePart(tbName.Text, tbSupplier.Text, tbMinQuantity.Text)
+activate C
+alt name, supplier or minQuantityText is empty
+    V <<-- C : Exception
+else name or supplier contains a comma
+    V <<-- C : Exception
+else minQuantityText is not an integer of 0 or more
+    V <<-- C : Exception
 else else
-    Controller -> Repository : exists(name)
-    activate Repository
-    Repository --> Controller : exists
-    deactivate Repository
-
-    alt spare part already exists
-        Controller --> View : showError("Spare part already exists")
-
-    else else
-        Controller -> Repository : addSparePart(name, supplier,\nminimumQuantity, 0)
-        activate Repository
-        Repository --> Controller : success
-        deactivate Repository
-
-        Controller --> View : showConfirmation("Spare part created")
+    C -> R : found = Get(name)
+    activate R
+    deactivate R
+    alt found != null
+        V <<-- C : Exception
+    else
+        create participant ":Part" as P
+        C -->> P : part = «create»(name, supplier, 0, minQuantity)
+        C -> R : Add(part)
+        activate R
+        R -> R : Save()
+        activate R
+        deactivate R
+        deactivate R
+        V <<-- C : part
+        deactivate C
     end
 end
-
-deactivate Controller
-deactivate View
-
+deactivate V
 @enduml

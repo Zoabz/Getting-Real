@@ -1,0 +1,45 @@
+@startuml
+' SD in the same style as the RegisterGuest SD (Pr20)
+' Based on Views/ServiceOverview in the Vekto application
+skinparam roundcorner 0
+skinparam style strictuml
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ArrowColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceReferenceBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam ActivationBackgroundColor white
+skinparam shadowing false
+skinparam sequenceParticipant underline
+skinparam defaultFontName Arial
+hide footbox
+skinparam SequenceReferenceHeaderBackgroundColor white
+title SD UC5 - ShowReceipt
+
+participant ":ServiceOverview" as V
+participant ":CreateReceipt" as D
+participant ":ServiceOverviewController" as C
+
+[-> V : btnShowReceipt_Click()
+activate V
+V -> C : GetSelectedServiceNr()
+activate C
+alt SelectedService == null
+    V <<-- C : Exception
+else
+    V <<-- C : serviceNr
+    deactivate C
+    create D
+    V -->> D : receipt = «create»
+    V -> D : ShowService(serviceNr)
+    ref over D : SD UC4 - CreateReceipt
+end
+deactivate V
+@enduml

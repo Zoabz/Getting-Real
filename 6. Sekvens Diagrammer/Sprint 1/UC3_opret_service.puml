@@ -1,6 +1,7 @@
 @startuml
-' SD i samme stil som undervisningens SD for RegisterGuest (Pr20)
-' Opdateret ud fra siden Opret service i WPF-programmet (Views/CreateService)
+' SD in the same style as the RegisterGuest SD (Pr20)
+' Based on Views/CreateService in the Vekto application
+skinparam roundcorner 0
 skinparam style strictuml
 skinparam ParticipantBackgroundColor white
 skinparam ParticipantBorderColor black
@@ -19,92 +20,51 @@ skinparam shadowing false
 skinparam sequenceParticipant underline
 skinparam defaultFontName Arial
 hide footbox
-title SD UC3 - Opret service (CreateService)
+skinparam SequenceReferenceHeaderBackgroundColor white
+title SD UC3 - CreateService
 
 participant ":CreateService" as V
+participant ":CreateReceipt" as D
 participant ":CreateServiceController" as C
 participant ":CostumerRepository" as KR
 participant ":ServiceRepository" as SR
 
-== Søg kunde (hver gang Tlf. nr. ændres) ==
-[-> V : tbPhone_TextChanged()
-activate V
-V -> C : costumer = SearchCustomer(tbPhone.Text)
-activate C
-C -> KR : costumer = Get(phoneNumber.Trim())
-activate KR
-deactivate KR
-V <-- C : costumer
-deactivate C
-
-alt costumer != null
-    note left of V : lblCustomer = costumer.ToString()
-else costumer == null
-    note left of V : lblCustomer = "Ingen kunde fundet"
-end
-deactivate V
-
-== Opret service ==
 [-> V : btnCreate_Click()
 activate V
-note left of V : en Exception fanges i try/catch\nog vises som rød tekst i tbError
-
-V -> C : service = CreateService(tbPhone.Text, tbBrand.Text,\ntbModel.Text, errorType, tbDescription.Text)
+V -> C : CreateService(tbPhone.Text, tbBrand.Text,\ntbModel.Text, errorType, tbDescription.Text)
 activate C
-note right of C : brand, model og description trimmes
-
-alt brand, model, errorType eller description mangler
-    V <-- C : Exception("Udfyld mærke, model, fejltype og fejlbeskrivelse.")
-
-else brand, model eller description indeholder komma
-    V <-- C : Exception("Mærke, model og fejlbeskrivelse må ikke indeholde komma.")
-
-else alle felter er udfyldt
+alt brand, model, errorType or description is missing
+    V <<-- C : Exception
+else brand, model or description contains a comma
+    V <<-- C : Exception
+else else
     C -> C : costumer = SearchCustomer(phoneNumber)
     activate C
     C -> KR : costumer = Get(phoneNumber.Trim())
     activate KR
     deactivate KR
     deactivate C
-
     alt costumer == null
-        V <-- C : Exception("Find kunden på telefonnummer ...")
-
-    else costumer != null
+        V <<-- C : Exception
+    else
         C -> SR : serviceId = GetNextId()
         activate SR
         deactivate SR
-
         C -> SR : service = Add(serviceId, DateTime.Now, brand, model, errorType,\ndescription, ServiceStatus.Open, costumer.PhoneNumber)
         activate SR
         create participant ":Service" as S
-        SR -->> S : service = «create»(serviceId, dropOffDate, brand,\nmodel, errorType, description, costumer)
-        note right of S : Status = Open
+        SR -->> S : result = «create»(serviceId, dropOffDate, brand,\nmodel, errorType, description, costumer)
         SR -> SR : Save()
-        note right of SR : skriver Service.csv
+        activate SR
         deactivate SR
-
-        V <-- C : service
-
-        create participant ":CreateReceipt" as D
-        V -->> D : «create»
+        deactivate SR
+        V <<-- C : service
+        deactivate C
+        create D
+        V -->> D : receipt = «create»
         V -> D : ShowService(service.ServiceId)
-        activate D
-        ref over D : SD UC4 - Service kvittering
-        deactivate D
-
-        V -> D : ShowDialog()
-        activate D
-        V <-- D : true (btnClose_Click)
-        deactivate D
-
-        note left of V
-          tbSuccess = "Service nr. ... er oprettet."
-          felterne tømmes
-        end note
+        ref over D : SD UC4 - CreateReceipt
     end
 end
-deactivate C
 deactivate V
-
 @enduml

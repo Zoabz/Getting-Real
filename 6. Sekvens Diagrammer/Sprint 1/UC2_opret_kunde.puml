@@ -1,6 +1,7 @@
 @startuml
-' SD i samme stil som undervisningens SD for RegisterGuest (Pr20)
-' Opdateret ud fra siden Opret kunde i WPF-programmet (Views/CreateCostumer)
+' SD in the same style as the RegisterGuest SD (Pr20)
+' Based on Views/CreateCostumer in the Vekto application
+skinparam roundcorner 0
 skinparam style strictuml
 skinparam ParticipantBackgroundColor white
 skinparam ParticipantBorderColor black
@@ -19,60 +20,42 @@ skinparam shadowing false
 skinparam sequenceParticipant underline
 skinparam defaultFontName Arial
 hide footbox
-title SD UC2 - Opret kunde (CreateCostumer)
+skinparam SequenceReferenceHeaderBackgroundColor white
+title SD UC2 - CreateCostumer
 
 participant ":CreateCostumer" as V
 participant ":CreateCostumerController" as C
 participant ":CostumerRepository" as R
 
-== Opret kunde ==
 [-> V : btnCreate_Click()
 activate V
-note left of V : en Exception fanges i try/catch\nog vises som rød tekst i tbError
-
-V -> C : costumer = CreateCostumer(tbName.Text, tbPhone.Text)
+V -> C : CreateCostumer(tbName.Text, tbPhone.Text)
 activate C
-note right of C : name og phoneNumber trimmes
-
-alt name eller phoneNumber er tom
-    V <-- C : Exception("Udfyld navn og telefonnummer.")
-
-else name eller phoneNumber indeholder komma
-    V <-- C : Exception("Navn og telefonnummer må ikke indeholde komma.")
-
-else navn og telefonnummer er udfyldt
+alt name or phoneNumber is empty
+    V <<-- C : Exception
+else name or phoneNumber contains a comma
+    V <<-- C : Exception
+else else
     C -> R : found = Get(phoneNumber)
     activate R
     deactivate R
-
     alt found != null
-        V <-- C : Exception("Telefonnummer ... findes allerede.")
-
-    else found == null
+        V <<-- C : Exception
+    else
         create participant ":Costumer" as K
         C -->> K : costumer = «create»(name, phoneNumber)
-
         C -> R : Add(costumer)
         activate R
         R -> R : Save()
-        note right of R : skriver Costumer.csv
+        activate R
         deactivate R
-
-        C -> C : Costumers.Add(costumer)
-        note right of C : ListBox'en opdateres selv
-
-        V <-- C : costumer
-        note left of V : tbName og tbPhone tømmes
-
+        deactivate R
+        V <<-- C : costumer
+        deactivate C
         V -> V : ShowCount()
         activate V
-        V -> C : count = Costumers.Count
-        activate C
-        deactivate C
         deactivate V
     end
 end
-deactivate C
 deactivate V
-
 @enduml

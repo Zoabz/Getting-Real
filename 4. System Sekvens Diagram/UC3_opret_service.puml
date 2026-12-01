@@ -22,16 +22,17 @@ skinparam participant {
 actor ":Mekaniker"
 participant ":System" as System
 
-":Mekaniker" -> System : søgKunde(tlfNr)
+":Mekaniker" -> System : søgKunde(telefonnummer)
 
-System --> ":Mekaniker" : kundenavn, tlfNr
+System --> ":Mekaniker" : kundenavn, telefonnummer
 
-":Mekaniker" -> System : opretService(tlfNr, mærke, model, fejltype, fejlbeskrivelse)
+":Mekaniker" -> System : opretService(telefonnummer, mærke, model, fejltype, fejlbeskrivelse)
 
-alt oplysninger mangler
+alt kunden findes ikke, eller oplysninger mangler
   System --> ":Mekaniker" : fejlbesked
-else alle oplysninger er udfyldt
-  System --> ":Mekaniker" : serviceId, Status = "Åben"
+else else
+  System --> ":Mekaniker" : servicenummer, Status = "Åben"
+  ref over ":Mekaniker", System : UC4 - Service Kvittering
 end
 
 @enduml

@@ -1,45 +1,83 @@
 @startuml
+' SD in the same style as the RegisterGuest SD (Pr20)
+' Based on Views/ServiceOverview in the Vekto application
+skinparam roundcorner 0
+skinparam style strictuml
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ArrowColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceReferenceBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam ActivationBackgroundColor white
+skinparam shadowing false
+skinparam sequenceParticipant underline
+skinparam defaultFontName Arial
 hide footbox
-title <U>SD UC5 - Service Overview of Repairs</U>
+skinparam SequenceReferenceHeaderBackgroundColor white
+title SD UC5 - RegisterCompletedWork
 
-participant ":CompletedWorkView" as View #White
-participant ":ServiceController" as Controller #White
-participant ":ServiceRepository" as Repository #White
+participant ":ServiceOverview" as V
+participant ":ServiceOverviewController" as C
+participant ":ServiceRepository" as SR
+participant ":CostumerRepository" as KR
 
-[-> View : openCompletedWorkView()
-activate View
-
-View -> Controller : saveCompletedWork(serviceId, employeeId,\ndescription)
-activate Controller
-
-alt description missing
-    Controller --> View : showError("Description is required")
-
-else else
-    Controller -> Repository : findById(serviceId)
-    activate Repository
-    Repository --> Controller : service
-    deactivate Repository
-
-    alt service not found or closed
-        Controller --> View : showError("Service unavailable")
-
-    else service found
-        Controller -> Repository : saveCompletedWork(serviceId,\nemployeeId, description)
-        activate Repository
-        Repository --> Controller : success
-        deactivate Repository
-
-        Controller -> Repository : updateStatus(serviceId, "Closed")
-        activate Repository
-        Repository --> Controller : success
-        deactivate Repository
-
-        Controller --> View : showConfirmation("Work saved")
+[-> V : btnSave_Click()
+activate V
+V -> C : RegisterCompletedWork(tbCompletedWork.Text)
+activate C
+C -> C : serviceNr = GetSelectedServiceNr()
+activate C
+deactivate C
+alt SelectedService == null
+    V <<-- C : Exception
+else
+    C -> SR : service = Get(serviceNr)
+    activate SR
+    deactivate SR
+    alt service == null or service.Status == Closed
+        V <<-- C : Exception
+    else SelectedEmployee == null
+        V <<-- C : Exception
+    else completedWork is empty
+        V <<-- C : Exception
+    else completedWork contains a comma
+        V <<-- C : Exception
+    else else
+        C -> SR : RegisterCompletedWork(serviceNr,\nSelectedEmployee.Initials, completedWork)
+        activate SR
+        SR -> SR : foundService = Get(serviceId)
+        activate SR
+        deactivate SR
+        SR -> SR : Save()
+        activate SR
+        deactivate SR
+        deactivate SR
+        C -> C : LoadServices()
+        activate C
+        C -> SR : services = GetAll()
+        activate SR
+        deactivate SR
+        loop for each Service s in services
+            create participant ":ServiceRow" as RW
+            C -->> RW : Services[i] = «create»
+            C -> C : Services[i].Customer = GetCostumerName(s.Customer)
+            activate C
+            C -> KR : costumer = Get(phoneNumber)
+            activate KR
+            deactivate KR
+            deactivate C
+        end
+        deactivate C
+        V <<-- C : serviceNr
+        deactivate C
     end
 end
-
-deactivate Controller
-deactivate View
-
+deactivate V
 @enduml

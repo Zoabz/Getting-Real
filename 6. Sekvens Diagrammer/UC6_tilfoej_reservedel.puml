@@ -1,0 +1,58 @@
+@startuml
+' SD in the same style as the RegisterGuest SD (Pr20)
+' Based on Views/PartsGrab in the Vekto application
+skinparam roundcorner 0
+skinparam style strictuml
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ArrowColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceReferenceBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam ActivationBackgroundColor white
+skinparam shadowing false
+skinparam sequenceParticipant underline
+skinparam defaultFontName Arial
+hide footbox
+skinparam SequenceReferenceHeaderBackgroundColor white
+title SD UC6 - AddPart
+
+participant ":PartsGrab" as V
+participant ":PartsGrabController" as C
+participant "PartsList : ObservableCollection<PartRow>" as PL
+
+[-> V : btnAdd_Click()
+activate V
+V -> C : AddPart(tbAmount.Text)
+activate C
+alt SelectedPart == null
+    V <<-- C : Exception
+else amountText is not an integer greater than 0
+    V <<-- C : Exception
+else total amount > SelectedPart.Quantity
+    V <<-- C : Exception
+else else
+    create participant ":PartRow" as RW
+    C -->> RW : row = «create»
+    alt no existing row in PartsList
+        C -> PL : Add(row)
+        activate PL
+        deactivate PL
+    else
+        C -> PL : index = IndexOf(existing)
+        activate PL
+        deactivate PL
+        C -> PL : SetItem(index, row)
+        activate PL
+        deactivate PL
+    end
+    deactivate C
+end
+deactivate V
+@enduml

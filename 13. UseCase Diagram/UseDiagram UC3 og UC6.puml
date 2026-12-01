@@ -1,0 +1,34 @@
+' Use case diagram – kun UC3 og UC6 (udsnit af Sprint 2 til rapporten)
+@startuml
+left to right direction
+
+skinparam monochrome true
+skinparam usecaseBackgroundColor white
+skinparam usecaseBorderColor black
+skinparam actorBackgroundColor white
+skinparam actorStyle stickman
+skinparam shadowing false
+skinparam ArrowColor black
+skinparam ranksep 120
+skinparam nodesep 40
+
+actor "Mekaniker" as me
+actor "Peter" as me2
+
+rectangle "Vekto Flow" {
+  usecase "Opret Service" as UC3
+  usecase "Reservedele Udtag" as UC6
+}
+
+' Usynlig linje, der holder UC3 øverst
+UC6 -[hidden]> UC3
+
+' Mekaniker
+me -- UC3
+me -- UC6
+
+' Peter (til højre)
+UC3 -- me2
+UC6 -- me2
+
+@enduml

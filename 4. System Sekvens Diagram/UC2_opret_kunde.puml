@@ -22,12 +22,12 @@ skinparam participant {
 actor ":Mekaniker"
 participant ":System" as System
 
-":Mekaniker" -> System : opretKunde(navn, tlfNr)
+":Mekaniker" -> System : opretKunde(navn, telefonnummer)
 
-alt navn mangler, eller tlfNr allerede oprettet
+alt navn eller telefonnummer mangler, eller telefonnummeret findes allerede
   System --> ":Mekaniker" : fejlbesked
 else else
-  System --> ":Mekaniker" : kundeId, kundeliste
+  System --> ":Mekaniker" : kundeliste
 end
 
 @enduml

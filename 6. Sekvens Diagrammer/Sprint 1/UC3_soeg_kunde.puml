@@ -1,0 +1,39 @@
+@startuml
+' SD in the same style as the RegisterGuest SD (Pr20)
+' Based on Views/CreateService in the Vekto application
+skinparam roundcorner 0
+skinparam style strictuml
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ArrowColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceReferenceBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam ActivationBackgroundColor white
+skinparam shadowing false
+skinparam sequenceParticipant underline
+skinparam defaultFontName Arial
+hide footbox
+skinparam SequenceReferenceHeaderBackgroundColor white
+title SD UC3 - SearchCustomer
+
+participant ":CreateService" as V
+participant ":CreateServiceController" as C
+participant ":CostumerRepository" as KR
+
+[-> V : tbPhone_TextChanged()
+activate V
+V -> C : costumer = SearchCustomer(tbPhone.Text)
+activate C
+C -> KR : costumer = Get(phoneNumber.Trim())
+activate KR
+deactivate KR
+deactivate C
+deactivate V
+@enduml

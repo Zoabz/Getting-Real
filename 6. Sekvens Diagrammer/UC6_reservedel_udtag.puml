@@ -1,49 +1,61 @@
 @startuml
+' SD in the same style as the RegisterGuest SD (Pr20)
+' Based on Views/PartsGrab in the Vekto application
+skinparam roundcorner 0
+skinparam style strictuml
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ArrowColor black
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupBorderColor black
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+skinparam SequenceReferenceBackgroundColor white
+skinparam SequenceReferenceBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam ActivationBackgroundColor white
+skinparam shadowing false
+skinparam sequenceParticipant underline
+skinparam defaultFontName Arial
 hide footbox
-title <U>SD UC6 - Spare Parts Withdrawal From Inventory</U>
+skinparam SequenceReferenceHeaderBackgroundColor white
+title SD UC6 - Save
 
-participant ":WithdrawalView" as View #White
-participant ":WithdrawalController" as Controller #White
-participant ":InventoryRepository" as Repository #White
+participant ":PartsGrab" as V
+participant ":PartsGrabController" as C
+participant "PartsList : ObservableCollection<PartRow>" as PL
+participant ":PartRepository" as PR
 
-[-> View : openWithdrawalView()
-activate View
-
-loop for each spare part
-    View -> Controller : addPart(partId, quantity)
-    activate Controller
-
-    alt quantity invalid
-        Controller --> View : showError("Invalid quantity")
-
-    else else 
-        Controller --> View : addToWithdrawalList(partId, quantity)
-    end
-
-    deactivate Controller
-end
-
-View -> Controller : saveWithdrawal(serviceId, employeeId, parts)
-activate Controller
-
-Controller -> Repository : checkStock(parts)
-activate Repository
-Repository --> Controller : stockResult
-deactivate Repository
-
-alt insufficient stock
-    Controller --> View : showError("Insufficient stock", stockResult)
-
+' The code does not store the used parts on the Service (UC6 step 7), only the stock
+[-> V : btnSave_Click()
+activate V
+V -> C : Save()
+activate C
+alt SelectedService == null
+    V <<-- C : Exception
+else SelectedEmployee == null
+    V <<-- C : Exception
+else PartsList.Count == 0
+    V <<-- C : Exception
 else else
-    Controller -> Repository : saveWithdrawalAndUpdateStock(\nserviceId, employeeId, parts)
-    activate Repository
-    Repository --> Controller : success
-    deactivate Repository
-
-    Controller --> View : showConfirmation("Withdrawal saved")
+    loop for each row in PartsList
+        C -> PR : TakeOut(row.Name, row.Amount)
+        activate PR
+        PR -> PR : part = Get(name)
+        activate PR
+        deactivate PR
+        PR -> PR : Save()
+        activate PR
+        deactivate PR
+        deactivate PR
+    end
+    C -> PL : Clear()
+    activate PL
+    deactivate PL
+    V <<-- C : serviceNr
+    deactivate C
 end
-
-deactivate Controller
-deactivate View
-
+deactivate V
 @enduml
