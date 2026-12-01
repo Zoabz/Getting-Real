@@ -25,18 +25,18 @@ title SD UC3 - SearchCustomer
 
 participant ":CreateService" as V
 participant ":CreateServiceController" as C
-participant ":CostumerRepository" as KR
-participant "costumer : Costumer" as K
+participant ":CustumerRepository" as KR
+participant "customer : Custumer" as K
 
 [-> V : tbPhone_TextChanged()
 activate V
-V -> C : costumer = SearchCustomer(tbPhone.Text)
+V -> C : customer = SearchCustomer(tbPhone.Text)
 activate C
-C -> KR : costumer = Get(phoneNumber.Trim())
+C -> KR : customer = Get(phoneNumber.Trim())
 activate KR
 deactivate KR
 deactivate C
-alt costumer != null
+alt customer != null
     V -> K : lblCustomer.Content = ToString()
     activate K
     deactivate K

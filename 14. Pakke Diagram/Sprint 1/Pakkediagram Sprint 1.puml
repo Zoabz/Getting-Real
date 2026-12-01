@@ -1,99 +1,79 @@
-@startdot
-digraph P {
-  // Pakkediagram (PD) – Sprint 1 – Vekto WPF Application, logisk arkitektur
-  // Efter Larman kap. 13 og 34 (figur 13.2, 13.6, 34.2 og 34.3). Samme stil som Sprint 2.
-  //  - Lagene står lodret: UI øverst, så Application, så Domain. Ingen pile opad.
-  //  - UI og Application er delt som menuen i MainWindow.
-  //  - Afhængigheder er stiplede pile mod den pakke, der afhænges af.
-  // Graphviz (dot) i stedet for almindelig PlantUML, fordi positionerne skal være låste (pos="x,y!" = midten af kassen, y opad).
-  // Grafen skal hedde P (kort navn): ellers viser VS Codes forhåndsvisning (Alt+D) ikke billedet.
-  layout=neato
-  inputscale=72
-  splines=line
-  overlap=true
-  dpi=144
-  bgcolor=white
-  pad=0.15
-  node [shape=box fixedsize=true fontname="Arial" fontsize=13 color=black]
-
-  // ================= UI =================
-  UI_fane [label="UI" pos="70,769!" width=0.8333 height=0.3056]
-  UI [label="" pos="420,643!" width=10.5556 height=3.1944]
-  MainWindow [pos="420,731!" width=1.6667 height=0.3611]
-
-  UI_Kunder_fane [label="Kunder og medarbejdere" pos="152.5,673!" width=2.2917 height=0.3056]
-  UI_Kunder [label="" pos="200,610!" width=3.6111 height=1.4444]
-  CreateEmployee [pos="200,635!" width=1.9444 height=0.3611]
-  CreateCostumer [pos="200,595!" width=1.9444 height=0.3611]
-
-  UI_Service_fane [label="Service" pos="435,673!" width=0.9722 height=0.3056]
-  UI_Service [label="" pos="585,610!" width=5.1389 height=1.4444]
-  CreateService [pos="585,635!" width=2.2222 height=0.3611]
-  CreateReceipt [pos="585,595!" width=2.2222 height=0.3611]
-
-  // ================= Application =================
-  Application_fane [label="Application" pos="87.5,477!" width=1.3194 height=0.3056]
-  Application [label="" pos="420,381!" width=10.5556 height=2.3611]
-
-  App_Kunder_fane [label="Kunder og medarbejdere (UC1–UC2)" pos="187.5,441!" width=3.2639 height=0.3056]
-  App_Kunder [label="" pos="200,378!" width=3.6111 height=1.4444]
-  CreateEmployeeController [pos="200,403!" width=2.6389 height=0.3611]
-  CreateCostumerController [pos="200,363!" width=2.6389 height=0.3611]
-
-  App_Service_fane [label="Service (UC3–UC4)" pos="467.5,441!" width=1.875 height=0.3056]
-  App_Service [label="" pos="585,378!" width=5.1389 height=1.4444]
-  CreateServiceController [pos="585,403!" width=2.6389 height=0.3611]
-  CreateReceiptController [pos="585,363!" width=2.6389 height=0.3611]
-
-  // ================= Domain =================
-  Domain_fane [label="Domain" pos="75,225!" width=0.9722 height=0.3056]
-  Domain [label="" pos="420,117!" width=10.5556 height=2.6944]
-
-  Dom_Emp_fane [label="Employee-related" pos="132.5,189!" width=1.7361 height=0.3056]
-  Dom_Emp [label="" pos="176,108!" width=2.9444 height=1.9444]
-  EmployeeRepository [pos="176,153!" width=2.2222 height=0.3611]
-  Employee [pos="176,113!" width=2.2222 height=0.3611]
-
-  Dom_Cos_fane [label="Costumer-related" pos="376.5,189!" width=1.7361 height=0.3056]
-  Dom_Cos [label="" pos="420,108!" width=2.9444 height=1.9444]
-  CostumerRepository [pos="420,153!" width=2.2222 height=0.3611]
-  Costumer [pos="420,113!" width=2.2222 height=0.3611]
-
-  Dom_Ser_fane [label="Service-related" pos="615.5,189!" width=1.5972 height=0.3056]
-  Dom_Ser [label="" pos="664,108!" width=2.9444 height=1.9444]
-  ServiceRepository [pos="664,153!" width=2.2222 height=0.3611]
-  Service [pos="664,113!" width=2.2222 height=0.3611]
-  ServiceStatus [label="«enumeration»
-ServiceStatus" pos="664,66!" width=2.2222 height=0.5556]
-
-  // ================= Afhængigheder (usynlige punkter styrer, hvor pilene starter og slutter) =================
-  node [shape=point style=invis label="" width=0.001 height=0.001]
-  edge [style=dashed arrowhead=open arrowsize=0.9]
-  // MainWindow -> UI::Kunder og medarbejdere
-  p1a [pos="360,731!"]; p1b [pos="270,731!"]; p1c [pos="270,662!"]
-  p1a -> p1b [arrowhead=none]
-  p1b -> p1c
-  // MainWindow -> UI::Service
-  p2a [pos="480,731!"]; p2b [pos="585,731!"]; p2c [pos="585,662!"]
-  p2a -> p2b [arrowhead=none]
-  p2b -> p2c
-  // UI::Kunder og medarbejdere -> Application::Kunder og medarbejdere
-  p3a [pos="318,558!"]; p3b [pos="318,430!"]
-  p3a -> p3b
-  // UI::Service -> Application::Service
-  p4a [pos="585,558!"]; p4b [pos="585,430!"]
-  p4a -> p4b
-  // Application::Kunder og medarbejdere -> Employee-related
-  p5a [pos="238,326!"]; p5b [pos="238,178!"]
-  p5a -> p5b
-  // Application::Kunder og medarbejdere -> Costumer-related
-  p6a [pos="300,326!"]; p6b [pos="480,178!"]
-  p6a -> p6b
-  // Application::Service -> Costumer-related
-  p7a [pos="450,326!"]; p7b [pos="512,178!"]
-  p7a -> p7b
-  // Application::Service -> Service-related
-  p8a [pos="720,326!"]; p8b [pos="720,178!"]
-  p8a -> p8b
+@startuml
+<style>
+root {
+  LineThickness 1
 }
-@enddot
+</style>
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam ArrowColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam classAttributeIconSize 0
+hide circle
+hide members
+skinparam linetype polyline
+skinparam packageStyle folder
+skinparam package {
+  BorderColor black
+  BackgroundColor white
+  FontStyle plain
+}
+title Pakkediagram Sprint 1
+
+package "View" as View {
+  class MainWindow
+  package "Kunder og medarbejdere" as UiKunder {
+    class CreateEmployee
+    class CreateCustomer
+  }
+  package "Service" as UiService {
+    class CreateService
+    class CreateReceipt
+  }
+}
+
+package "ViewModel" as ViewModel {
+  package "Kunder og medarbejdere (UC1–UC2)" as AppKunder {
+    class CreateEmployeeController
+    class CreateCustomerController
+  }
+  package "Service (UC3–UC4)" as AppService {
+    class CreateServiceController
+    class CreateReceiptController
+  }
+}
+
+package "Model" as Model {
+  package "Employee-related" as EmployeeRelated {
+    class EmployeeRepository
+    class Employee
+  }
+  package "Customer-related" as CustomerRelated {
+    class CustomerRepository
+    class Customer
+  }
+  package "Service-related" as ServiceRelated {
+    class ServiceRepository
+    class Service
+    enum ServiceStatus <<enumeration>>
+  }
+}
+
+MainWindow ..> UiKunder : <<uses>>
+MainWindow ..> UiService : <<uses>>
+UiKunder ..> AppKunder : <<uses>>
+UiService ..> AppService : <<uses>>
+AppKunder ..> EmployeeRelated : <<uses>>
+AppKunder ..> CustomerRelated : <<uses>>
+AppService ..> CustomerRelated : <<uses>>
+AppService ..> ServiceRelated : <<uses>>
+View ..> Model : <<uses>>
+' diagram-builder: {"type":"package","n":{"View":[40,20,760,252],"MainWindow":[366,56],"UiKunder":[70,116,272,126],"CreateEmployee":[141,152],"CreateCustomer":[141,192],"UiService":[400,116,370,126],"CreateService":[527,152],"CreateReceipt":[527,192],"ViewModel":[40,312,760,192],"AppKunder":[70,348,272,126],"CreateEmployeeController":[113,384],"CreateCustomerController":[113,424],"AppService":[400,348,370,126],"CreateServiceController":[499,384],"CreateReceiptController":[499,424],"Model":[40,564,760,235],"EmployeeRelated":[70,600,212,179],"EmployeeRepository":[100,636],"Employee":[100,676],"CustomerRelated":[314,600,212,179],"CustomerRepository":[344,636],"Customer":[344,676],"ServiceRelated":[558,600,212,179],"ServiceRepository":[595,636],"Service":[595,676],"ServiceStatus":[595,716]},"v":{},"e":{"0":[["l",0.5],["t",0.7353],"angle"],"1":[["r",0.5],["t",0.5],"angle"],"2":[["b",0.9118],["t",0.9118],0],"3":[["b",0.5],["t",0.5],0],"4":[["b",0.6176],["t",0.7925],0],"5":[["b",0.8456],["t",0.783],0],"6":[["b",0.1351],["t",0.934],0],"7":[["b",0.8649],["t",0.7642],0]}}
+@enduml

@@ -26,7 +26,7 @@ title SD UC3 - CreateService
 participant ":CreateService" as V
 participant ":CreateReceipt" as D
 participant ":CreateServiceController" as C
-participant ":CostumerRepository" as KR
+participant ":CustumerRepository" as KR
 participant ":ServiceRepository" as SR
 
 [-> V : btnCreate_Click()
@@ -38,22 +38,22 @@ alt brand, model, errorType or description is missing
 else brand, model or description contains a comma
     V <<-- C : Exception
 else else
-    C -> C : costumer = SearchCustomer(phoneNumber)
+    C -> C : customer = SearchCustomer(phoneNumber)
     activate C
-    C -> KR : costumer = Get(phoneNumber.Trim())
+    C -> KR : customer = Get(phoneNumber.Trim())
     activate KR
     deactivate KR
     deactivate C
-    alt costumer == null
+    alt customer == null
         V <<-- C : Exception
     else else
         C -> SR : serviceId = GetNextId()
         activate SR
         deactivate SR
-        C -> SR : service = Add(serviceId, DateTime.Now, brand, model, errorType,\ndescription, ServiceStatus.Open, costumer.PhoneNumber)
+        C -> SR : service = Add(serviceId, DateTime.Now, brand, model, errorType,\ndescription, ServiceStatus.Open, customer.PhoneNumber)
         activate SR
         create participant ":Service" as S
-        SR -->> S : result = «create»(serviceId, dropOffDate, brand,\nmodel, errorType, description, costumer)
+        SR -->> S : result = «create»(serviceId, dropOffDate, brand,\nmodel, errorType, description, customer)
         SR -> SR : Save()
         activate SR
         deactivate SR

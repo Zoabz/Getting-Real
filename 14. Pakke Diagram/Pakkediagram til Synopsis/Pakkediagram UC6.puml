@@ -27,19 +27,19 @@ skinparam package {
 }
 title Pakkediagram UC6
 
-package "UI" as UI {
+package "View" as View {
   class PartGrab
   class MainWindow
 }
 
-package "Application" as Application {
+package "ViewModel" as ViewModel {
   package "UC6 Reservedele Udtag" as UC6ReservedeleUdtag {
     class PartsGrabController
   }
   class MainViewModel
 }
 
-package "Domain" as Domain {
+package "Model" as Model {
   package "Employee-Related" as EmployeeRelated {
     class EmployeeRepository
     class Employee
@@ -50,9 +50,9 @@ package "Domain" as Domain {
     class ServiceStatus
     class ServiceRow
   }
-  package "Costumer-Related" as CostumerRelated {
-    class CostumerRepository
-    class Costumer
+  package "Customer-Related" as CustomerRelated {
+    class CustomerRepository
+    class Customer
   }
   package "Part-Related" as PartRelated {
     class PartRepository
@@ -65,15 +65,16 @@ package "Domain" as Domain {
 
 MainWindow ..> PartGrab : <<uses>>
 ServiceRepository ..> Service : <<uses>>
-CostumerRepository ..> Costumer : <<uses>>
-Service ..> ServiceStatus : <<uses>>
+CustomerRepository ..> Customer : <<uses>>
+Service ..> ServiceStatus : <<enumeration>>
 EmployeeRepository ..> Employee : <<uses>>
 PartRepository ..> Part : <<uses>>
 WithdrawRepository ..> Withdrawel : <<uses>>
 UC6ReservedeleUdtag ..> EmployeeRelated : <<uses>>
 UC6ReservedeleUdtag ..> PartRelated : <<uses>>
 UC6ReservedeleUdtag ..> ServiceRelated : <<uses>>
-UC6ReservedeleUdtag ..> CostumerRelated : <<uses>>
+UC6ReservedeleUdtag ..> CustomerRelated : <<uses>>
 PartGrab ..> UC6ReservedeleUdtag
-' diagram-builder: {"type":"package","n":{"UI":[0,10,902,156],"PartGrab":[370,120],"Application":[0,168,902,205],"PartsGrabController":[296,266],"Domain":[-140,420,1139,430],"EmployeeRelated":[-120,475.5,212,152],"EmployeeRepository":[-100,517.5],"Employee":[-80,576.5],"ServiceRelated":[525.5,481.5,221,307],"ServiceRepository":[568.5,523.5],"Service":[568.5,609.5],"MainWindow":[378.5,60],"UC6ReservedeleUdtag":[270,224,194,93],"MainViewModel":[100,260],"CostumerRepository":[780,562],"CostumerRelated":[760,520,219,182],"Costumer":[791,656],"ServiceStatus":[568.5,679.5],"ServiceRow":[568.5,739.5],"PartRepository":[320,512],"PartRelated":[110,470,380,310],"WithdrawRepository":[130,512],"PartRow":[220,678],"Withdrawel":[130,598],"Part":[310,598]},"v":{}}
+View ..> Model : <<uses>>
+' diagram-builder: {"type":"package","n":{"View":[0,0,650,146],"PartGrab":[267,100],"MainWindow":[267,36],"ViewModel":[0,170,650,196],"UC6ReservedeleUdtag":[150,253,366,82],"PartsGrabController":[259,289],"MainViewModel":[400,223],"Model":[0,400,650,557],"EmployeeRelated":[418,436,212,272],"EmployeeRepository":[448,472],"Employee":[448,547],"ServiceRelated":[20,436,366,272],"ServiceRepository":[134,512],"Service":[134,587],"ServiceStatus":[134,662],"ServiceRow":[134,472],"CustomerRelated":[418,740,212,197],"CustomerRepository":[448,776],"Customer":[448,851],"PartRelated":[20,740,366,197],"PartRepository":[216,816],"WithdrawRepository":[40,816],"PartRow":[128,776],"Withdrawel":[40,891],"Part":[216,891]},"v":{"7":[570,400]},"e":{"7":[["r",0.5755],0,0],"10":[["b",0.7018],0,0]}}
 @enduml

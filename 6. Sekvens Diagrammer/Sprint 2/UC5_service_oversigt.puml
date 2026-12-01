@@ -27,7 +27,7 @@ participant ":ServiceOverview" as V
 participant ":ServiceOverviewController" as C
 participant "Services : ObservableCollection<ServiceRow>" as SL
 participant ":ServiceRepository" as SR
-participant ":CostumerRepository" as KR
+participant ":CustomerRepository" as KR
 
 [-> V : btnSave_Click()
 activate V
@@ -71,9 +71,9 @@ else else
         loop for each Service s in services
             create participant ":ServiceRow" as RW
             C -->> RW : row = «create»
-            C -> C : row.Customer = GetCostumerName(s.Customer)
+            C -> C : row.Customer = GetCustomerName(s.Customer)
             activate C
-            C -> KR : costumer = Get(phoneNumber)
+            C -> KR : customer = Get(phoneNumber)
             activate KR
             deactivate KR
             deactivate C

@@ -1,6 +1,6 @@
 @startuml
 ' SD in the same style as the RegisterGuest SD (Pr20)
-' Based on Views/CreateCostumer in the Vekto application
+' Based on Views/CreateCustomer in the Vekto application
 skinparam roundcorner 0
 skinparam style strictuml
 skinparam ParticipantBackgroundColor white
@@ -21,16 +21,16 @@ skinparam sequenceParticipant underline
 skinparam defaultFontName Arial
 hide footbox
 skinparam SequenceReferenceHeaderBackgroundColor white
-title SD UC2 - CreateCostumer
+title SD UC2 - CreateCustomer
 
-participant ":CreateCostumer" as V
-participant ":CreateCostumerController" as C
-participant "Costumers : ObservableCollection<Costumer>" as CL
-participant ":CostumerRepository" as R
+participant ":CreateCustomer" as V
+participant ":CreateCustomerController" as C
+participant "Customers : ObservableCollection<Customer>" as CL
+participant ":CustomerRepository" as R
 
 [-> V : btnCreate_Click()
 activate V
-V -> C : CreateCostumer(tbName.Text, tbPhone.Text)
+V -> C : CreateCustomer(tbName.Text, tbPhone.Text)
 activate C
 alt name or phoneNumber is empty
     V <<-- C : Exception
@@ -43,18 +43,18 @@ else else
     alt found != null
         V <<-- C : Exception
     else else
-        create participant ":Costumer" as K
-        C -->> K : costumer = «create»(name, phoneNumber)
-        C -> R : Add(costumer)
+        create participant ":Customer" as K
+        C -->> K : custumer = «create»(name, phoneNumber)
+        C -> R : Add(custumer)
         activate R
         R -> R : Save()
         activate R
         deactivate R
         deactivate R
-        C -> CL : Add(costumer)
+        C -> CL : Add(custumer)
         activate CL
         deactivate CL
-        V <<-- C : costumer
+        V <<-- C : custumer
         deactivate C
         V -> V : ShowCount()
         activate V
