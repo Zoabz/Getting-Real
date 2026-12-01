@@ -1,10 +1,10 @@
 @startdot
 digraph objektmodel {
-  graph [bgcolor=white, nodesep=0.8, ranksep=0.75]
+  graph [bgcolor=white, nodesep=0.8, ranksep=0.75, label="Objekt Model UC3 - UC6", labelloc=t, fontname="Arial", fontsize=16]
   edge [dir=none, color=black]
 
   // Klasser (overskrifter)
-  node [shape=plaintext, fixedsize=true, width=1.7, height=0.3, fontname="Arial", fontsize=12, fontcolor=black]
+  node [shape=plaintext, fixedsize=true, width=2.2, height=0.3, fontname="Arial", fontsize=12, fontcolor=black]
   h1_ [label="Kunde"]
   h2_ [label="Service"]
   h3_ [label="Service Oversigt"]
@@ -12,7 +12,7 @@ digraph objektmodel {
   h5_ [label="Udtag"]
 
   // Objekter (kun værdier)
-  node [shape=circle, width=1.7, height=1.7, fontsize=11, color=black]
+  node [shape=ellipse, width=2.2, height=1.6, fontsize=11, color=black]
   Kunde [label="Frederik Eriksen\n+4523129428"]
   Service [label="1001\n03-11-2026\nTrek\nFX 2\nBremser\nBremser hviner\nSkiftet klodser\nLukket"]
   Service2 [label="1002\n04-11-2026\nKildemoes\nCity\nBremser\nSlap bremse\n-\nÅben"]
@@ -48,6 +48,6 @@ digraph objektmodel {
   Service:n -> Udtag:n [constraint=false]
   Medarbejder2 -> Udtag2
   Service2:s -> Udtag2:s [constraint=false]
-  // diagram-builder: {"type":"object","style":"ucl","n":{"Kunde":[0,0],"Service":[240,0],"Service2":[240,220],"ServiceOversigt":[480,0],"ServiceOversigt2":[480,220],"Medarbejder":[730,0],"Medarbejder2":[730,220],"Udtag":[970,0],"Udtag2":[970,220]},"v":{"2":[570,260],"6":[690,-140],"8":[690,520]}}
+  // diagram-builder: {"type":"object","style":"ucl","oval":true,"n":{"Kunde":[0,6],"Service":[288,6],"Service2":[288,226],"ServiceOversigt":[576,6],"ServiceOversigt2":[576,226],"Medarbejder":[874,6],"Medarbejder2":[874,226],"Udtag":[1162,6],"Udtag2":[1162,226]},"v":{"2":[693,260],"6":[834,-140],"8":[834,520]}}
 }
 @enddot
