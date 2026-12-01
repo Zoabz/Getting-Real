@@ -25,8 +25,8 @@ title SD UC3 - SearchCustomer
 
 participant ":CreateService" as V
 participant ":CreateServiceController" as C
-participant ":CustumerRepository" as KR
-participant "customer : Custumer" as K
+participant ":CustomerRepository" as KR
+participant "customer : Customer" as K
 
 [-> V : tbPhone_TextChanged()
 activate V

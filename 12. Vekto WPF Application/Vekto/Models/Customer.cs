@@ -1,11 +1,11 @@
 ﻿namespace Vekto.Models
 {
-    public class Costumer
+    public class Customer
     {
         public string Name { get; set; }
         public string PhoneNumber { get; set; }
 
-        public Costumer(string name, string phoneNumber)
+        public Customer(string name, string phoneNumber)
         {
             Name = name;
             PhoneNumber = phoneNumber;

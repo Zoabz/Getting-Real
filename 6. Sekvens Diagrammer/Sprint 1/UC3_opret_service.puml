@@ -26,7 +26,7 @@ title SD UC3 - CreateService
 participant ":CreateService" as V
 participant ":CreateReceipt" as D
 participant ":CreateServiceController" as C
-participant ":CustumerRepository" as KR
+participant ":CustomerRepository" as KR
 participant ":ServiceRepository" as SR
 
 [-> V : btnCreate_Click()

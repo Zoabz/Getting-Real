@@ -7,7 +7,7 @@ namespace Vekto.ViewModels
 {
     public class CreateServiceController
     {
-        private CostumerRepository costumerRepository;
+        private CustomerRepository customerRepository;
         private ServiceRepository serviceRepository;
 
         public List<string> ErrorTypes { get; }
@@ -16,10 +16,10 @@ namespace Vekto.ViewModels
 
         public CreateServiceController()
         {
-            costumerRepository = new CostumerRepository();
+            customerRepository = new CustomerRepository();
             serviceRepository = new ServiceRepository();
 
-            foreach (Costumer c in costumerRepository.GetAll())
+            foreach (Customer c in customerRepository.GetAll())
                 PhoneNumbers.Add(c.PhoneNumber);
 
             ErrorTypes = new List<string>();
@@ -33,9 +33,9 @@ namespace Vekto.ViewModels
             ErrorTypes.Add("Andet");
         }
 
-        public Costumer? SearchCustomer(string phoneNumber)
+        public Customer? SearchCustomer(string phoneNumber)
         {
-            return costumerRepository.Get(phoneNumber.Trim());
+            return customerRepository.Get(phoneNumber.Trim());
         }
 
         public Service CreateService(string phoneNumber, string brand, string model,
@@ -51,14 +51,14 @@ namespace Vekto.ViewModels
             if (brand.Contains(',') || model.Contains(',') || description.Contains(','))
                 throw new Exception("Mærke, model og fejlbeskrivelse må ikke indeholde komma.");
 
-            Costumer? costumer = SearchCustomer(phoneNumber);
-            if (costumer == null)
+            Customer? customer = SearchCustomer(phoneNumber);
+            if (customer == null)
                 throw new Exception("Find kunden på telefonnummer. Findes kunden ikke, så opret den først under Opret kunde.");
 
             int serviceId = serviceRepository.GetNextId();
 
             Service service = serviceRepository.Add(serviceId, DateTime.Now, brand, model,
-                errorType, description, ServiceStatus.Open, costumer.PhoneNumber);
+                errorType, description, ServiceStatus.Open, customer.PhoneNumber);
 
             return service;
         }

@@ -85,14 +85,14 @@ namespace Vekto.Models
         }
 
         public Service Add(int serviceId, DateTime dropOffDate, string brand, string model,
-                           string errorType, string description, ServiceStatus status, string costumer)
+                           string errorType, string description, ServiceStatus status, string customer)
         {
             if (string.IsNullOrEmpty(brand) ||
                 string.IsNullOrEmpty(model) ||
                 string.IsNullOrEmpty(errorType))
                 throw (new ArgumentException("Not all arguments are valid"));
 
-            Service result = new Service(serviceId, dropOffDate, brand, model, errorType, description, costumer);
+            Service result = new Service(serviceId, dropOffDate, brand, model, errorType, description, customer);
             result.Status = status;
 
             services.Add(result);

@@ -44,17 +44,17 @@ else else
         V <<-- C : Exception
     else else
         create participant ":Customer" as K
-        C -->> K : custumer = «create»(name, phoneNumber)
-        C -> R : Add(custumer)
+        C -->> K : customer = «create»(name, phoneNumber)
+        C -> R : Add(customer)
         activate R
         R -> R : Save()
         activate R
         deactivate R
         deactivate R
-        C -> CL : Add(custumer)
+        C -> CL : Add(customer)
         activate CL
         deactivate CL
-        V <<-- C : custumer
+        V <<-- C : customer
         deactivate C
         V -> V : ShowCount()
         activate V

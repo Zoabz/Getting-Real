@@ -30,9 +30,9 @@ namespace Vekto.Views
             else
                 lblStatus.Content = "Lukket";
 
-            Costumer? costumer = controller.GetCostumer(service.Customer);
-            if (costumer != null)
-                lblCustomerName.Content = costumer.Name;
+            Customer? customer = controller.GetCustomer(service.Customer);
+            if (customer != null)
+                lblCustomerName.Content = customer.Name;
 
             lblCustomerPhone.Content = service.Customer;
             lblBrandModel.Content = service.Brand + " - " + service.Model;

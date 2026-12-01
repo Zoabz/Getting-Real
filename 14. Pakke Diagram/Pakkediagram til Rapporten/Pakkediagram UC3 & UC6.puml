@@ -28,9 +28,10 @@ skinparam package {
 title Pakkediagram UC3 & UC6
 
 package "View" as View {
-  class PartGrab
-  class CreateService
   class MainWindow
+  class PartsGrab
+  class CreateService
+  class CreateReceipt
 }
 
 package "ViewModel" as ViewModel {
@@ -40,7 +41,6 @@ package "ViewModel" as ViewModel {
   package "UC3 Opret Service" as UC3OpretService {
     class CreateServiceController
   }
-  class MainViewModel
 }
 
 package "Model" as Model {
@@ -51,7 +51,7 @@ package "Model" as Model {
   package "Service-Related" as ServiceRelated {
     class ServiceRepository
     class Service
-    class ServiceStatus
+    enum ServiceStatus <<enumeration>>
     class ServiceRow
   }
   package "Customer-Related" as CustomerRelated {
@@ -60,29 +60,30 @@ package "Model" as Model {
   }
   package "Part-Related" as PartRelated {
     class PartRepository
-    class WithdrawRepository
+    class WithdrawalRepository
     class PartRow
-    class Withdrawel
+    class Withdrawal
     class Part
   }
 }
 
-MainWindow ..> PartGrab : <<uses>>
+MainWindow ..> PartsGrab : <<uses>>
 MainWindow ..> CreateService : <<uses>>
+CreateService ..> CreateReceipt : <<uses>>
 ServiceRepository ..> Service : <<uses>>
 CustomerRepository ..> Customer : <<uses>>
-Service ..> ServiceStatus : <<enumeration>>
+Service ..> ServiceStatus : <<uses>>
 EmployeeRepository ..> Employee : <<uses>>
 PartRepository ..> Part : <<uses>>
-WithdrawRepository ..> Withdrawel : <<uses>>
+WithdrawalRepository ..> Withdrawal : <<uses>>
 UC6ReservedeleUdtag ..> EmployeeRelated : <<uses>>
 UC6ReservedeleUdtag ..> PartRelated : <<uses>>
 UC6ReservedeleUdtag ..> ServiceRelated : <<uses>>
 UC6ReservedeleUdtag ..> CustomerRelated : <<uses>>
 UC3OpretService ..> ServiceRelated : <<uses>>
 UC3OpretService ..> CustomerRelated : <<uses>>
-PartGrab ..> UC6ReservedeleUdtag
+PartsGrab ..> UC6ReservedeleUdtag
 CreateService ..> UC3OpretService
 View ..> Model : <<uses>>
-' diagram-builder: {"type":"package","n":{"View":[0,0,650,157],"PartGrab":[196,111],"CreateService":[338,111],"MainWindow":[267,36],"ViewModel":[0,197,650,196],"UC6ReservedeleUdtag":[20,291,366,82],"PartsGrabController":[129,327],"UC3OpretService":[418,291,212,82],"CreateServiceController":[438,327],"MainViewModel":[263,233],"Model":[0,433,650,557],"EmployeeRelated":[418,469,212,272],"EmployeeRepository":[448,505],"Employee":[448,580],"ServiceRelated":[20,469,366,272],"ServiceRepository":[134,545],"Service":[134,620],"ServiceStatus":[134,695],"ServiceRow":[134,505],"CustomerRelated":[418,773,212,197],"CustomerRepository":[448,809],"Customer":[448,884],"PartRelated":[20,773,366,197],"PartRepository":[216,849],"WithdrawRepository":[40,849],"PartRow":[128,809],"Withdrawel":[40,924],"Part":[216,924]},"v":{"15":[560,210]}}
+' diagram-builder: {"type":"package","n":{"View":[0,0,650,157],"MainWindow":[267,36],"PartsGrab":[150,111],"CreateService":[502,111],"CreateReceipt":[310,111],"ViewModel":[0,197,650,138],"UC6ReservedeleUdtag":[20,233,366,82],"PartsGrabController":[129,269],"UC3OpretService":[418,233,212,82],"CreateServiceController":[438,269],"Model":[0,375,650,574],"EmployeeRelated":[418,411,212,289],"EmployeeRepository":[448,447],"Employee":[448,522],"ServiceRelated":[20,411,366,289],"ServiceRepository":[134,487],"Service":[134,562],"ServiceStatus":[134,637],"ServiceRow":[134,447],"CustomerRelated":[418,732,212,197],"CustomerRepository":[448,768],"Customer":[448,843],"PartRelated":[20,732,366,197],"PartRepository":[214,808],"WithdrawalRepository":[32,808],"PartRow":[123,768],"Withdrawal":[32,883],"Part":[214,883]},"v":{},"e":{"0":[["l",0.5],["t",0.5],"angle"],"1":[["r",0.5],["t",0.5],"angle"],"2":[["l",0.5],["r",0.5],0],"15":[["b",0.5],["t",0.5137],0],"16":[["b",0.5],["t",0.6698],0]}}
 @enduml

@@ -7,7 +7,7 @@ namespace Vekto.ViewModels
     public class ServiceOverviewController : INotifyPropertyChanged
     {
         private ServiceRepository serviceRepository = new ServiceRepository();
-        private CostumerRepository costumerRepository = new CostumerRepository();
+        private CustomerRepository customerRepository = new CustomerRepository();
         private EmployeeRepository employeeRepository = new EmployeeRepository();
 
         public ObservableCollection<ServiceRow> Services { get; }
@@ -42,7 +42,7 @@ namespace Vekto.ViewModels
             {
                 ServiceRow row = new ServiceRow();
                 row.Number = s.ServiceId;
-                row.Customer = GetCostumerName(s.Customer);
+                row.Customer = GetCustomerName(s.Customer);
                 row.Phone = s.Customer;
                 row.Bike = s.Brand + " - " + s.Model;
                 row.ErrorType = s.ErrorType;
@@ -55,12 +55,12 @@ namespace Vekto.ViewModels
             }
         }
 
-        private string GetCostumerName(string phoneNumber)
+        private string GetCustomerName(string phoneNumber)
         {
-            Costumer? costumer = costumerRepository.Get(phoneNumber);
-            if (costumer == null)
+            Customer? customer = customerRepository.Get(phoneNumber);
+            if (customer == null)
                 return "Ukendt kunde";
-            return costumer.Name;
+            return customer.Name;
         }
 
         public int GetSelectedServiceNr()

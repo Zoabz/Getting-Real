@@ -47,6 +47,7 @@ package "View" as View {
 }
 
 package "ViewModel" as ViewModel {
+  class MainViewModel
   package "Kunder og medarbejdere (UC1–UC2)" as AppKunder {
     class CreateEmployeeController
     class CreateCustomerController
@@ -77,10 +78,15 @@ package "Model" as Model {
     class ServiceRepository
     class Service
     enum ServiceStatus <<enumeration>>
+    class ServiceRow
   }
   package "Part-related" as PartRelated {
     class PartRepository
     class Part
+    class WithdrawalRepository
+    class Withdrawal
+    class PartRow
+    class StockRow
   }
   package "Delivery-related" as DeliveryRelated {
     class DeliveryRepository
@@ -103,5 +109,5 @@ AppService ..> PartRelated : <<uses>>
 AppLager ..> PartRelated : <<uses>>
 AppLager ..> DeliveryRelated : <<uses>>
 View ..> Model : <<uses>>
-' diagram-builder: {"type":"package","n":{"View":[40,20,1160,274],"MainWindow":[566,56],"UiKunder":[70,116,272,134],"CreateEmployee":[141,152],"CreateCustomer":[141,190],"UiService":[400,116,440,134],"CreateService":[455,152],"CreateReceipt":[655,152],"ServiceOverview":[455,190],"PartsGrab":[655,190],"UiLager":[876,116,294,134],"StockOverview":[896,152],"CreatePart":[1030,152],"PartsReceive":[896,190],"ViewModel":[40,330,1160,248],"AppKunder":[70,366,272,168],"CreateEmployeeController":[113,402],"CreateCustomerController":[113,440],"AppService":[400,366,440,168],"CreateServiceController":[422,402],"CreateReceiptController":[632,402],"ServiceOverviewController":[422,440],"PartsGrabController":[632,440],"AppLager":[876,366,294,168],"StockOverviewController":[935,402],"CreatePartController":[935,440],"PartsReceiveController":[935,478],"Model":[40,650,1160,248],"EmployeeRelated":[60,690,212,179],"EmployeeRepository":[90,726],"Employee":[90,766],"CustomerRelated":[287,690,212,179],"CustomerRepository":[317,726],"Customer":[317,766],"ServiceRelated":[514,690,212,179],"ServiceRepository":[551,726],"Service":[551,766],"ServiceStatus":[551,806],"PartRelated":[741,690,212,179],"PartRepository":[788,726],"Part":[788,766],"DeliveryRelated":[968,690,212,179],"DeliveryRepository":[1003,726],"Delivery":[1003,766]},"v":{},"e":{"0":[["l",0.5],["t",0.6618],"angle"],"1":[["b",0.5],["t",0.5],0],"2":[["r",0.5],["t",0.5578],"angle"],"3":[["b",0.9191],["t",0.9191],0],"4":[["b",0.5],["t",0.5],0],"5":[["b",0.7619],["t",0.7619],0],"6":[["b",0.4779],["t",0.6604],0],"7":[["b",0.8456],["t",0.684],0],"8":[["b",0.0682],["t",0.8491],0],"9":[["b",0.1773],["t",0.9009],0],"10":[["b",0.5795],["t",0.6651],0],"11":[["b",0.9727],["t",0.5],0],"12":[["b",0.1496],["t",0.8443],0],"13":[["b",0.7619],["t",0.6226],0],"14":[["r",0.4286],["r",0.5664],0]}}
+' diagram-builder: {"type":"package","n":{"View":[40,20,1160,274],"MainWindow":[566,56],"UiKunder":[70,116,272,134],"CreateEmployee":[141,152],"CreateCustomer":[141,190],"UiService":[400,116,440,134],"CreateService":[455,152],"CreateReceipt":[655,152],"ServiceOverview":[455,190],"PartsGrab":[655,190],"UiLager":[876,116,294,134],"StockOverview":[896,152],"CreatePart":[1030,152],"PartsReceive":[896,190],"ViewModel":[40,330,1160,290],"AppKunder":[70,408,272,168],"CreateEmployeeController":[113,444],"CreateCustomerController":[113,482],"AppService":[400,408,440,168],"CreateServiceController":[422,444],"CreateReceiptController":[632,444],"ServiceOverviewController":[422,482],"PartsGrabController":[632,482],"AppLager":[876,408,294,168],"StockOverviewController":[935,444],"CreatePartController":[935,482],"PartsReceiveController":[935,520],"Model":[40,692,1160,351],"EmployeeRelated":[60,732,212,282],"EmployeeRepository":[90,768],"Employee":[90,808],"CustomerRelated":[287,732,212,282],"CustomerRepository":[317,768],"Customer":[317,808],"ServiceRelated":[514,732,212,282],"ServiceRepository":[551,768],"Service":[551,808],"ServiceStatus":[551,848],"PartRelated":[741,732,212,282],"PartRepository":[767,768],"Part":[767,808],"DeliveryRelated":[968,732,212,282],"DeliveryRepository":[1003,768],"Delivery":[1003,808],"MainViewModel":[796,366],"WithdrawalRepository":[767,848],"Withdrawal":[767,888],"PartRow":[767,928],"StockRow":[767,968],"ServiceRow":[551,905]},"v":{},"e":{"0":[["l",0.5],["t",0.6618],"angle"],"1":[["b",0.5],["t",0.5],0],"2":[["r",0.5],["t",0.5578],"angle"],"3":[["b",0.9191],["t",0.9191],0],"4":[["b",0.5],["t",0.5],0],"5":[["b",0.7619],["t",0.7619],0],"6":[["b",0.4779],["t",0.6604],0],"7":[["b",0.8456],["t",0.684],0],"8":[["b",0.0682],["t",0.8491],0],"9":[["b",0.1773],["t",0.9009],0],"10":[["b",0.5795],["t",0.6651],0],"11":[["b",0.9727],["t",0.5],0],"12":[["b",0.1496],["t",0.8443],0],"13":[["b",0.7619],["t",0.6226],0],"14":[["r",0.4286],["r",0.5664],0]}}
 @enduml

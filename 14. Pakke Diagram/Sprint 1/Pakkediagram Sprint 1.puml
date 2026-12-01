@@ -40,6 +40,7 @@ package "View" as View {
 }
 
 package "ViewModel" as ViewModel {
+  class MainViewModel
   package "Kunder og medarbejdere (UC1–UC2)" as AppKunder {
     class CreateEmployeeController
     class CreateCustomerController
@@ -72,8 +73,9 @@ UiKunder ..> AppKunder : <<uses>>
 UiService ..> AppService : <<uses>>
 AppKunder ..> EmployeeRelated : <<uses>>
 AppKunder ..> CustomerRelated : <<uses>>
+AppService ..> EmployeeRelated : <<uses>>
 AppService ..> CustomerRelated : <<uses>>
 AppService ..> ServiceRelated : <<uses>>
 View ..> Model : <<uses>>
-' diagram-builder: {"type":"package","n":{"View":[40,20,760,252],"MainWindow":[366,56],"UiKunder":[70,116,272,126],"CreateEmployee":[141,152],"CreateCustomer":[141,192],"UiService":[400,116,370,126],"CreateService":[527,152],"CreateReceipt":[527,192],"ViewModel":[40,312,760,192],"AppKunder":[70,348,272,126],"CreateEmployeeController":[113,384],"CreateCustomerController":[113,424],"AppService":[400,348,370,126],"CreateServiceController":[499,384],"CreateReceiptController":[499,424],"Model":[40,564,760,235],"EmployeeRelated":[70,600,212,179],"EmployeeRepository":[100,636],"Employee":[100,676],"CustomerRelated":[314,600,212,179],"CustomerRepository":[344,636],"Customer":[344,676],"ServiceRelated":[558,600,212,179],"ServiceRepository":[595,636],"Service":[595,676],"ServiceStatus":[595,716]},"v":{},"e":{"0":[["l",0.5],["t",0.7353],"angle"],"1":[["r",0.5],["t",0.5],"angle"],"2":[["b",0.9118],["t",0.9118],0],"3":[["b",0.5],["t",0.5],0],"4":[["b",0.6176],["t",0.7925],0],"5":[["b",0.8456],["t",0.783],0],"6":[["b",0.1351],["t",0.934],0],"7":[["b",0.8649],["t",0.7642],0]}}
+' diagram-builder: {"type":"package","n":{"View":[40,20,760,252],"MainWindow":[366,56],"UiKunder":[70,116,272,126],"CreateEmployee":[141,152],"CreateCustomer":[141,192],"UiService":[400,116,370,126],"CreateService":[527,152],"CreateReceipt":[527,192],"ViewModel":[40,312,760,234],"AppKunder":[70,390,272,126],"CreateEmployeeController":[113,426],"CreateCustomerController":[113,466],"AppService":[400,390,370,126],"CreateServiceController":[499,426],"CreateReceiptController":[499,466],"Model":[40,606,760,235],"EmployeeRelated":[70,642,212,179],"EmployeeRepository":[100,678],"Employee":[100,718],"CustomerRelated":[314,642,212,179],"CustomerRepository":[344,678],"Customer":[344,718],"ServiceRelated":[558,642,212,179],"ServiceRepository":[595,678],"Service":[595,718],"ServiceStatus":[595,758],"MainViewModel":[358,348]},"v":{},"e":{"0":[["l",0.5],["t",0.7353],"angle"],"1":[["r",0.5],["t",0.5],"angle"],"2":[["b",0.9118],["t",0.9118],0],"3":[["b",0.5],["t",0.5],0],"4":[["b",0.6176],["t",0.7925],0],"5":[["b",0.8456],["t",0.783],0],"6":[["b",0.0405],["t",0.934],0],"7":[["b",0.1351],["t",0.934],0],"8":[["b",0.8649],["t",0.7642],0]}}
 @enduml

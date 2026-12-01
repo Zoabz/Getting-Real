@@ -8,13 +8,13 @@ namespace Vekto.ViewModels
     public class CreateReceiptController
     {
         private ServiceRepository servicerepository;
-        private CostumerRepository costumerRepository;
+        private CustomerRepository customerRepository;
         private EmployeeRepository employeeRepository;
 
         public CreateReceiptController()
         {
             servicerepository = new ServiceRepository();
-            costumerRepository = new CostumerRepository();
+            customerRepository = new CustomerRepository();
             employeeRepository = new EmployeeRepository();
         }
 
@@ -37,9 +37,9 @@ namespace Vekto.ViewModels
             return servicerepository.Get(serviceId);
         }
 
-        public Costumer? GetCostumer(string phoneNumber)
+        public Customer? GetCustomer(string phoneNumber)
         {
-            return costumerRepository.Get(phoneNumber);
+            return customerRepository.Get(phoneNumber);
         }
 
         public Employee? GetEmployee(string initials)

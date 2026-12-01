@@ -26,7 +26,7 @@ title SD UC4 - ShowService
 participant ":CreateReceipt" as D
 participant ":CreateReceiptController" as C
 participant ":ServiceRepository" as SR
-participant ":CustumerRepository" as KR
+participant ":CustomerRepository" as KR
 participant ":EmployeeRepository" as ER
 
 [-> D : ShowService(serviceId)
@@ -38,7 +38,7 @@ activate SR
 deactivate SR
 deactivate C
 opt service != null
-    D -> C : customer = GetCustumer(service.Customer)
+    D -> C : customer = GetCustomer(service.Customer)
     activate C
     C -> KR : customer = Get(phoneNumber)
     activate KR

@@ -26,7 +26,7 @@ title SD UC4 - CreateReceipt
 participant ":CreateReceipt" as D
 participant ":CreateReceiptController" as C
 participant ":ServiceRepository" as SR
-participant ":CustumerRepository" as KR
+participant ":CustomerRepository" as KR
 participant ":EmployeeRepository" as ER
 
 [-->> D : «create»
@@ -42,7 +42,7 @@ activate SR
 deactivate SR
 deactivate SR
 create KR
-C -->> KR : custumerRepository = «create»
+C -->> KR : customerRepository = «create»
 activate KR
 KR -> KR : Load()
 activate KR

@@ -4,11 +4,11 @@ using Vekto.ViewModels;
 
 namespace Vekto.Views
 {
-    public partial class CreateCostumer : UserControl
+    public partial class CreateCustomer : UserControl
     {
-        private CreateCostumerController controller = new CreateCostumerController();
+        private CreateCustomerController controller = new CreateCustomerController();
 
-        public CreateCostumer()
+        public CreateCustomer()
         {
             InitializeComponent();
             DataContext = controller;
@@ -21,7 +21,7 @@ namespace Vekto.Views
 
             try
             {
-                controller.CreateCostumer(tbName.Text, tbPhone.Text);
+                controller.CreateCustomer(tbName.Text, tbPhone.Text);
 
                 tbName.Text = "";
                 tbPhone.Text = "";
@@ -35,7 +35,7 @@ namespace Vekto.Views
 
         private void ShowCount()
         {
-            lblCustomerCount.Content = "Kunder (" + controller.Costumers.Count + ")";
+            lblCustomerCount.Content = "Kunder (" + controller.Customers.Count + ")";
         }
     }
 }

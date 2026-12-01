@@ -17,10 +17,10 @@ namespace Vekto.Views
 
         private void tbPhone_TextChanged(object sender, TextChangedEventArgs e)
         {
-            Costumer? costumer = controller.SearchCustomer(tbPhone.Text);
+            Customer? customer = controller.SearchCustomer(tbPhone.Text);
 
-            if (costumer != null)
-                lblCustomer.Content = costumer.ToString();
+            if (customer != null)
+                lblCustomer.Content = customer.ToString();
             else
                 lblCustomer.Content = "Ingen kunde fundet";
         }

@@ -2,12 +2,12 @@
 
 namespace Vekto.Models
 {
-    public class CostumerRepository
+    public class CustomerRepository
     {
-        private string fileName = "Costumer.csv";
-        private List<Costumer> costumers = new List<Costumer>();
+        private string fileName = "Customer.csv";
+        private List<Customer> customers = new List<Customer>();
 
-        public CostumerRepository()
+        public CustomerRepository()
         {
             Load();
         }
@@ -25,7 +25,7 @@ namespace Vekto.Models
                 {
                     string[] parts = line.Split(',');
                     if (parts.Length == 2)
-                        costumers.Add(new Costumer(parts[0], parts[1]));
+                        customers.Add(new Customer(parts[0], parts[1]));
 
                     line = sr.ReadLine();
                 }
@@ -36,20 +36,20 @@ namespace Vekto.Models
         {
             using (StreamWriter sw = new StreamWriter(fileName))
             {
-                foreach (Costumer c in costumers)
+                foreach (Customer c in customers)
                     sw.WriteLine(c.Name + "," + c.PhoneNumber);
             }
         }
 
-        public void Add(Costumer costumer)
+        public void Add(Customer customer)
         {
-            costumers.Add(costumer);
+            customers.Add(customer);
             Save();
         }
 
-        public Costumer? Get(string phoneNumber)
+        public Customer? Get(string phoneNumber)
         {
-            foreach (Costumer c in costumers)
+            foreach (Customer c in customers)
             {
                 if (c.PhoneNumber == phoneNumber)
                     return c;
@@ -57,9 +57,9 @@ namespace Vekto.Models
             return null;
         }
 
-        public List<Costumer> GetAll()
+        public List<Customer> GetAll()
         {
-            return costumers;
+            return customers;
         }
     }
 }

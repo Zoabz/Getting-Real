@@ -9,7 +9,7 @@ namespace Vekto.ViewModels
     {
         private PartRepository partRepository = new PartRepository();
         private ServiceRepository serviceRepository = new ServiceRepository();
-        private CostumerRepository costumerRepository = new CostumerRepository();
+        private CustomerRepository customerRepository = new CustomerRepository();
         private EmployeeRepository employeeRepository = new EmployeeRepository();
         private WithdrawalRepository withdrawalRepository = new WithdrawalRepository();
 
@@ -59,18 +59,18 @@ namespace Vekto.ViewModels
 
                 ServiceRow row = new ServiceRow();
                 row.Number = s.ServiceId;
-                row.Customer = GetCostumerName(s.Customer);
+                row.Customer = GetCustomerName(s.Customer);
                 row.Bike = s.Brand + " - " + s.Model;
                 Services.Add(row);
             }
         }
 
-        private string GetCostumerName(string phoneNumber)
+        private string GetCustomerName(string phoneNumber)
         {
-            Costumer? costumer = costumerRepository.Get(phoneNumber);
-            if (costumer == null)
+            Customer? customer = customerRepository.Get(phoneNumber);
+            if (customer == null)
                 return "Ukendt kunde";
-            return costumer.Name;
+            return customer.Name;
         }
 
         // Viser den valgte services udtag med det nyeste øverst

@@ -18,7 +18,7 @@ namespace Vekto.Views
 
         private void btnOpretKunde_Click(object sender, RoutedEventArgs e)
         {
-            PageArea.Content = new CreateCostumer();
+            PageArea.Content = new CreateCustomer();
         }
 
         private void btnOpretService_Click(object sender, RoutedEventArgs e)
