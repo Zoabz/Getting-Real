@@ -31,7 +31,7 @@ hide <<enumeration>> methods
 left to right direction
 title DCD UC3 & UC6
 
-package "UI Layer" {
+package "View" {
   class MainWindow {
     - PageArea : ContentControl
     --
@@ -61,7 +61,7 @@ package "UI Layer" {
   }
 }
 
-package "Application Layer" {
+package "ViewModel" {
   class CreateServiceController {
     - costumerRepository : CostumerRepository
     - serviceRepository : ServiceRepository
@@ -100,7 +100,7 @@ package "Application Layer" {
   }
 }
 
-package "Domain Layer" {
+package "Model" {
   class CostumerRepository {
     - fileName : string = "Costumer.csv"
     - costumers : Costumer[0..*]
@@ -249,5 +249,5 @@ Employee "1" -- "0..*" Withdrawal
 Part "1" -- "0..*" Withdrawal
 ServiceRepository -[hidden]right- CostumerRepository
 Costumer -[hidden]right- Employee
-' diagram-builder: {"type":"dcd","n":{"UILayer":[0,164,492,454],"MainWindow":[20,380],"CreateReceipt":[261,204],"CreateService":[242,322],"PartsGrab":[254,466],"ApplicationLayer":[508,111,414,797],"CreateServiceController":[551,151],"PartsGrabController":[528,484],"DomainLayer":[941,0,1046,1123],"CostumerRepository":[999,301],"ServiceRepository":[961,40],"EmployeeRepository":[1012,620],"PartRepository":[1006,920],"WithdrawalRepository":[1323,526],"ServiceRow":[1028,479],"PartRow":[1053,778],"Costumer":[1320,385],"Service":[1320,91],"ServiceStatus":[1766,206],"Employee":[1342,728],"Part":[1355,929],"Withdrawal":[1682,596]},"v":{}}
+' diagram-builder: {"type":"dcd","n":{"View":[0,164,492,454],"MainWindow":[20,380],"CreateReceipt":[261,204],"CreateService":[242,322],"PartsGrab":[254,466],"ViewModel":[508,111,414,797],"CreateServiceController":[551,151],"PartsGrabController":[528,484],"Model":[941,0,1046,1123],"CostumerRepository":[999,301],"ServiceRepository":[961,40],"EmployeeRepository":[1012,620],"PartRepository":[1006,920],"WithdrawalRepository":[1323,526],"ServiceRow":[1028,479],"PartRow":[1053,778],"Costumer":[1320,385],"Service":[1320,91],"ServiceStatus":[1766,206],"Employee":[1342,728],"Part":[1355,929],"Withdrawal":[1682,596]},"v":{}}
 @enduml
