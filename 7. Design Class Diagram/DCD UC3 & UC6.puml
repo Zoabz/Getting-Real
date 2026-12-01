@@ -1,0 +1,253 @@
+@startuml
+<style>
+root {
+  LineThickness 1
+}
+</style>
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam ArrowColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam classAttributeIconSize 0
+hide circle
+skinparam linetype ortho
+skinparam nodesep 50
+skinparam ranksep 60
+skinparam packageStyle rectangle
+skinparam package {
+  BorderStyle dashed
+  BorderColor black
+  BackgroundColor white
+  FontStyle plain
+}
+hide <<enumeration>> methods
+left to right direction
+title DCD UC3 & UC6
+
+package "UI Layer" {
+  class MainWindow {
+    - PageArea : ContentControl
+    --
+    + MainWindow()
+    - btnOpretService_Click()
+    - btnReservedeleUdtag_Click()
+  }
+  class CreateReceipt {
+    --
+    + CreateReceipt()
+    + ShowService(serviceId : int)
+  }
+  class CreateService {
+    - controller : CreateServiceController
+    --
+    + CreateService()
+    - tbPhone_TextChanged()
+    - btnCreate_Click()
+  }
+  class PartsGrab {
+    - controller : PartsGrabController
+    --
+    + PartsGrab()
+    - btnAdd_Click()
+    - btnRemove_Click()
+    - btnSave_Click()
+  }
+}
+
+package "Application Layer" {
+  class CreateServiceController {
+    - costumerRepository : CostumerRepository
+    - serviceRepository : ServiceRepository
+    + «get» ErrorTypes : string[0..*]
+    + «get» PhoneNumbers : string[0..*]
+    --
+    + CreateServiceController()
+    + SearchCustomer(phoneNumber : string) : Costumer
+    + CreateService(phoneNumber : string,
+    <U+2003><U+2003>brand : string, model : string,
+    <U+2003><U+2003>errorType : string, description : string) : Service
+  }
+  class PartsGrabController {
+    - partRepository : PartRepository
+    - serviceRepository : ServiceRepository
+    - costumerRepository : CostumerRepository
+    - employeeRepository : EmployeeRepository
+    - withdrawalRepository : WithdrawalRepository
+    + «get» Services : ServiceRow[0..*]
+    + «get» Employees : Employee[0..*]
+    + «get» Parts : Part[0..*]
+    + «get» PartsList : PartRow[0..*]
+    + «get» Withdrawals : Withdrawal[0..*]
+    + SelectedService : ServiceRow
+    + SelectedEmployee : Employee
+    + SelectedPart : Part
+    + «event» PropertyChanged : PropertyChangedEventHandler
+    --
+    + PartsGrabController()
+    - GetCostumerName(phoneNumber : string) : string
+    - LoadWithdrawals()
+    + AddPart(amountText : string)
+    + RemovePart(row : PartRow)
+    + Save() : int
+    # OnPropertyChanged(propertyName : string)
+  }
+}
+
+package "Domain Layer" {
+  class CostumerRepository {
+    - fileName : string = "Costumer.csv"
+    - costumers : Costumer[0..*]
+    --
+    + CostumerRepository()
+    - Load()
+    + Get(phoneNumber : string) : Costumer
+    + GetAll() : Costumer[0..*]
+  }
+  class ServiceRepository {
+    - fileName : string = "Service.csv"
+    - services : Service[0..*]
+    --
+    + ServiceRepository()
+    - InitializeRepository()
+    - Save()
+    + GetNextId() : int
+    + Add(serviceId : int, dropOffDate : DateTime,
+    <U+2003><U+2003>brand : string, model : string,
+    <U+2003><U+2003>errorType : string, description : string,
+    <U+2003><U+2003>status : ServiceStatus, costumer : string) : Service
+    + GetAll() : Service[0..*]
+  }
+  class EmployeeRepository {
+    - fileName : string = "Employee.csv"
+    - employees : Employee[0..*]
+    --
+    + EmployeeRepository()
+    - Load()
+    + GetAll() : Employee[0..*]
+  }
+  class PartRepository {
+    - fileName : string = "Parts.csv"
+    - parts : Part[0..*]
+    --
+    + PartRepository()
+    - Load()
+    - Save()
+    + Get(name : string) : Part
+    + TakeOut(name : string, amount : int)
+    + GetAll() : Part[0..*]
+  }
+  class WithdrawalRepository {
+    - fileName : string = "Withdrawals.csv"
+    - withdrawals : Withdrawal[0..*]
+    --
+    + WithdrawalRepository()
+    - Load()
+    - Save()
+    + Add(withdrawal : Withdrawal)
+    + GetByService(serviceId : int) : Withdrawal[0..*]
+  }
+  class ServiceRow {
+    + Number : int
+    + Customer : string = ""
+    + Bike : string = ""
+    --
+    + «override» ToString() : string
+  }
+  class PartRow {
+    + Name : string = ""
+    + Supplier : string = ""
+    + InStock : int
+    + Amount : int
+    --
+  }
+  class Costumer {
+    + Name : string
+    + PhoneNumber : string
+    --
+    + Costumer(name : string, phoneNumber : string)
+    + «override» ToString() : string
+  }
+  class Service {
+    + ServiceId : int
+    + DropOffDate : DateTime
+    + Brand : string
+    + Model : string
+    + ErrorType : string
+    + Description : string
+    + Status : ServiceStatus
+    + Customer : string
+    --
+    + Service(serviceId : int, dropOffDate : DateTime,
+    <U+2003><U+2003>brand : string, model : string,
+    <U+2003><U+2003>errorType : string, description : string,
+    <U+2003><U+2003>customer : string)
+  }
+  enum ServiceStatus <<enumeration>> {
+    Open
+    Closed
+  }
+  class Employee {
+    + Name : string
+    + Initials : string
+    --
+    + Employee(name : string, initials : string)
+    + «override» ToString() : string
+  }
+  class Part {
+    + Name : string
+    + Supplier : string
+    + Quantity : int
+    + MinQuantity : int
+    --
+    + Part(name : string, supplier : string,
+    <U+2003><U+2003>quantity : int, minQuantity : int)
+    + «override» ToString() : string
+  }
+  class Withdrawal {
+    + Date : DateTime
+    + ServiceId : int
+    + PartName : string
+    + Amount : int
+    + Employee : string
+    --
+    + Withdrawal(date : DateTime, serviceId : int,
+    <U+2003><U+2003>partName : string, amount : int,
+    <U+2003><U+2003>employee : string)
+  }
+}
+
+MainWindow -- CreateService
+MainWindow -- PartsGrab
+CreateReceipt - CreateService
+CreateService -- CreateServiceController
+PartsGrab -- PartsGrabController
+CreateServiceController -- CostumerRepository
+CreateServiceController -- ServiceRepository
+PartsGrabController -- CostumerRepository
+PartsGrabController -- ServiceRepository
+PartsGrabController -- EmployeeRepository
+PartsGrabController -- PartRepository
+PartsGrabController -- WithdrawalRepository
+PartsGrabController -- "0..*" ServiceRow
+PartsGrabController -- "0..*" PartRow
+CostumerRepository -- "0..*" Costumer
+ServiceRepository -- "0..*" Service
+EmployeeRepository -- "0..*" Employee
+PartRepository -- "0..*" Part
+WithdrawalRepository --- "0..*" Withdrawal
+Costumer "1" - "0..*" Service
+Service .. ServiceStatus
+Service "1" -- "0..*" Withdrawal
+Employee "1" -- "0..*" Withdrawal
+Part "1" -- "0..*" Withdrawal
+ServiceRepository -[hidden]right- CostumerRepository
+Costumer -[hidden]right- Employee
+' diagram-builder: {"type":"dcd","n":{"UILayer":[0,164,492,454],"MainWindow":[20,380],"CreateReceipt":[261,204],"CreateService":[242,322],"PartsGrab":[254,466],"ApplicationLayer":[508,111,414,797],"CreateServiceController":[551,151],"PartsGrabController":[528,484],"DomainLayer":[941,0,1046,1123],"CostumerRepository":[999,301],"ServiceRepository":[961,40],"EmployeeRepository":[1012,620],"PartRepository":[1006,920],"WithdrawalRepository":[1323,526],"ServiceRow":[1028,479],"PartRow":[1053,778],"Costumer":[1320,385],"Service":[1320,91],"ServiceStatus":[1766,206],"Employee":[1342,728],"Part":[1355,929],"Withdrawal":[1682,596]},"v":{}}
+@enduml
