@@ -11,15 +11,22 @@ Product owner er Peter Obling. Teamet er Frederik, Mikkel, John, Mads, Kavishan 
 Mapperne er nummereret i den rækkefølge, vi arbejder i:
 
 - **0. Ordliste** – de begreber, vi bruger, så vi og Vekto bruger de samme ord.
-- **1. Usecases** – en fil for hver use case, UC1–UC9.
-- **2. Domænemodel** – domænemodellen som diagram og en tekst med klasser og relationer.
-- **3. Objekt Model** – et konkret eksempel (øjebliksbillede) på domænemodellen med objekter fra UC1–UC9.
-- **4. System Sekvens Diagram** – SSD for alle ni use cases som PlantUML (`.puml`), samlet i en PDF.
-- **5. System Operations Kontrakt** – kontrakter for udvalgte systemoperationer i UC3, UC6 og UC9, med objektmodeller der viser før- og eftertilstand.
-- **6. Brugergrænseflade** – navigationsmodeller og tegninger af siderne i programmet, med en PDF af hver.
-- **7. Designklassediagram** – klasserne i prototypen med attributter, typer og metoder, lavet ud fra domænemodellen, SSD'erne og kontrakterne.
-- **8. Sekvensdiagrammer** – ét sekvensdiagram (SD) for hver use case, der viser, hvordan objekterne i designklassediagrammet samarbejder. Som PlantUML (`.puml`) og PNG, samlet i en PDF.
-- **Vektor** – WPF-prototypen. Åbn `Vektor/Vektor.sln` i Visual Studio.
-- **Materiale** – opgaveoplæg, casen fra Vekto og slides fra undervisningen.
+- **1. Usecases** – en fil for hver use case, UC1–UC9, og alle samlet i `Use Cases.docx`.
+- **2. Domæne Model** – domænemodellen i draw.io (`.drawio`) og PNG, delt op i Sprint 1, Sprint 2 og en version til rapporten.
+- **3. Objekt Model** – konkrete eksempler (øjebliksbilleder) på domænemodellen, for Sprint 1 og for UC3–UC6.
+- **4. System Sekvens Diagram** – SSD for alle ni use cases, samlet i en PDF.
+- **5. System Operation Contract** – systemoperationskontrakter for UC1–UC9, samlet i en Word-fil og en PDF.
+- **6. Sekvens Diagrammer** – sekvensdiagrammer (SD) for hver use case, der viser, hvordan objekterne i designklassediagrammet samarbejder. Delt op i Sprint 1 og Sprint 2.
+- **7. Design Class Diagram** – klasserne i prototypen med attributter, typer og metoder. Delt op i Sprint 1, Sprint 2 og versioner til rapporten og synopsen.
+- **8. Navigations Diagram** – hvordan man navigerer mellem siderne i programmet.
+- **9. Wireframes** – wireframes af siderne, samlet i `Wireframes.pdf`, og håndtegninger i `Tegninger af sider`.
+- **10. Userflow** – brugerens vej gennem hver use case og gennem hele programmet.
+- **11. Vekto WPF Application** – WPF-prototypen og testprojektet `Vekto.Tests`. Åbn `11. Vekto WPF Application/Vekto.slnx` i Visual Studio.
+- **12. UseCase Diagram** – use case-diagrammer for Sprint 1, Sprint 2, UC6 og UC3 & UC6.
+- **13. Pakke Diagram** – pakkediagrammer for Sprint 1, Sprint 2 og versioner til rapporten og synopsen.
+- **14. Vekto BusinessCase & FML** – business case og FML som PDF.
+- **Udleveret Materiale** – opgaveoplæg, eksamensbeskrivelse, casen fra Vekto og slides fra undervisningen.
 
-Diagrammerne er skrevet i PlantUML (`.puml`). Tekst, fx use cases, ordliste og kontrakter, er skrevet i `.md`.
+Diagrammerne er skrevet i PlantUML (`.puml`) med en PNG ved siden af, undtagen domænemodellen og én objektmodel, som er lavet i draw.io. Tekst, fx use cases, ordliste og kontrakter, er skrevet i `.md`.
+
+`HOW TO USE GIT.txt` er en kort huskeseddel til de git-kommandoer, vi bruger.
