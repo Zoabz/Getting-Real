@@ -27,6 +27,6 @@ Mapperne er nummereret i den rækkefølge, vi arbejder i:
 - **14. Vekto BusinessCase & FML** – business case og FML som PDF.
 - **Udleveret Materiale** – opgaveoplæg, eksamensbeskrivelse, casen fra Vekto og slides fra undervisningen.
 
-Diagrammerne er skrevet i PlantUML (`.puml`) med en PNG ved siden af, undtagen domænemodellen og én objektmodel, som er lavet i draw.io. Tekst, fx use cases, ordliste og kontrakter, er skrevet i `.md`.
+Diagrammerne er skrevet i PlantUML (`.puml`) med en PNG ved siden af, undtagen domænemodellen og de fleste objektmodeller, som er lavet i draw.io (`.drawio`). Tekst, fx use cases, ordliste og kontrakter, er skrevet i `.md`.
 
 `HOW TO USE GIT.txt` er en kort huskeseddel til de git-kommandoer, vi bruger.
